@@ -119,6 +119,8 @@ nav button.on:before{content:"";position:absolute;top:-8px;width:26px;height:3px
 <div class="ov" id="ov" onclick="if(event.target==this)closeMenu()"><div class="sheet"><div class="grab"></div><div class="name" style="font-size:17px">الإعدادات</div><button class="mi" onclick="menuProfile()"><i id="mi1"></i>البروفايل</button><button class="mi out" onclick="logout()"><i id="mi2"></i>تسجيل الخروج</button></div></div>
 </div>
 <script>
+const REG={"مصر":["القاهرة","الجيزة","الإسكندرية","دمياط","الفيوم","الدقهلية","الشرقية","المنوفية","أسيوط","الغربية"],"السعودية":["الرياض","جدة","الدمام"],"الإمارات":["دبي","أبوظبي"]};
+const COUNTRIES=Object.keys(REG);
 const GOVS=["القاهرة","الجيزة","الإسكندرية","دمياط","الفيوم","الدقهلية","الشرقية","المنوفية","أسيوط","الغربية"];
 const COL=["#e4572e","#17bebb","#7b61ff","#f4a259","#3a86ff","#e63946","#2a9d8f","#9b5de5","#fb8500","#06a77d"];
 const T=[
@@ -128,8 +130,11 @@ const T=[
 {id:4,bio:"مدرب شاب في إسكندرية، بحب أشتغل مع المبتدئين.",name:"كابتن علي رضا",user:"@ali_reda",gov:"الإسكندرية",yrs:3,price:350,rate:4.3,rc:37,fol:640,certs:["كورس مدرب لياقة من الاتحاد المصري"],det:"برنامج شهري للمبتدئين، متابعة أسبوعية",tr:[["حسام وائل",4,"m"]]},
 {id:5,bio:"مدرب كمال أجسام في دمياط، بتابع كل لاعب بنفسي.",name:"كابتن طارق فتحي",user:"@tarek_fathy",gov:"دمياط",yrs:5,price:null,rate:4.5,rc:52,fol:910,certs:["مدرب كمال أجسام","كورس تغذية"],det:"السعر بيتحدد بعد الكلام في الشات حسب هدفك",tr:[["أحمد نادر",6,"m"],["مازن عصام",3,"m"]]},
 {id:6,bio:"7 سنين في الجيم بالأوزان الحرة وبرامج الفيوم.",name:"كابتن ياسر منصور",user:"@yasser_m",gov:"الفيوم",yrs:7,price:300,rate:4.7,rc:66,fol:1300,certs:["مدرب لياقة معتمد","خبرة 7 سنين في الجيم"],det:"3 أيام في الأسبوع، تمارين بالأوزان الحرة",tr:[["بلال سيد",5,"m"]]},
-{id:7,bio:"مدرب كروس فيت وتخسيس، شغال مجموعات صغيرة وخاص.",name:"كابتن شريف عبدالله",user:"@sherif_ab",gov:"الجيزة",yrs:8,price:700,rate:4.8,rc:143,fol:4100,certs:["CrossFit L1","كورس تغذية علاجية"],det:"كروس فيت + تخسيس، مجموعات صغيرة وخاص",tr:[["آية حسام",4,"f"],["ماجد فؤاد",7,"m"],["رامي صلاح",4,"m"]]}
+{id:7,bio:"مدرب كروس فيت وتخسيس، شغال مجموعات صغيرة وخاص.",name:"كابتن شريف عبدالله",user:"@sherif_ab",gov:"الجيزة",yrs:8,price:700,rate:4.8,rc:143,fol:4100,certs:["CrossFit L1","كورس تغذية علاجية"],det:"كروس فيت + تخسيس، مجموعات صغيرة وخاص",tr:[["آية حسام",4,"f"],["ماجد فؤاد",7,"m"],["رامي صلاح",4,"m"]]},
+{id:8,bio:"مدرب لياقة وتضخيم في الرياض، برامج أونلاين وحضوري.",name:"كابتن فهد العتيبي",user:"@fahad_fit",gov:"الرياض",c:"السعودية",yrs:6,price:1200,rate:4.7,rc:58,fol:2200,certs:["مدرب لياقة معتمد ACE"],det:"تضخيم + لياقة",tr:[["سلطان ك",4,"m"]]},
+{id:9,bio:"مدرب تخسيس ولياقة في دبي، متابعة يومية على الواتس.",name:"كابتن عمر خليل",user:"@omar_dxb",gov:"دبي",c:"الإمارات",yrs:5,price:1500,rate:4.6,rc:44,fol:1700,certs:["كورس تغذية رياضية"],det:"تخسيس ولياقة",tr:[["ماجد ر",7,"m"]]}
 ];
+T.forEach(t=>{if(!t.c)t.c="مصر"});
 const P=[
 {id:101,name:"زياد محمد",gov:"القاهرة",max:500,goal:"تضخيم عضلات",lvl:"مبتدئ"},
 {id:102,name:"عمرو حسين",gov:"الجيزة",max:400,goal:"تخسيس 15 كيلو",lvl:"متوسط"},
@@ -204,7 +209,7 @@ const SAMPLE_REV=[["محمود علي",5,"كابتن محترم جداً وال�
 function revs(id){return SAMPLE_REV.concat((S.rev&&S.rev[id])||[])}
 function setStar(n){S.rvs=n;save();render()}
 function addReview(id){const c=(S.rvc||"").trim();S.rev=S.rev||{};(S.rev[id]=S.rev[id]||[]).push([S.me.name,S.rvs||5,c,"دلوقتي"]);S.rvc="";S.rvs=5;save();render();toast("تم إضافة تقييمك")}
-function trainerCard(t){return `<div class="card tap" onclick="open_({t:${t.id}})"><div class="row">${av(t.name,t.id)}<div class="grow"><div class="name">${t.name}</div><div class="sub" style="direction:ltr;text-align:right">${t.user}</div><div class="row" style="gap:10px;margin-top:2px">${pinI(t.gov)}<span>${stars(t.rate)} <span class="sub">(${t.rc})</span></span></div></div></div>
+function trainerCard(t){return `<div class="card tap" onclick="open_({t:${t.id}})"><div class="row">${av(t.name,t.id)}<div class="grow"><div class="name">${t.name}</div><div class="sub" style="direction:ltr;text-align:right">${t.user}</div><div class="row" style="gap:10px;margin-top:2px">${pinI(t.gov+"، "+t.c)}<span>${stars(t.rate)} <span class="sub">(${t.rc})</span></span></div></div></div>
  <div style="margin-top:10px"><span class="tag">${t.yrs} سنين خبرة</span><span class="tag ${t.price==null?'':'ac'}">${t.price==null?"السعر بعد الاتفاق":t.price+" ج/شهر"}</span></div></div>`}
 function reviewsBlock(t){const extra=(S.rev&&S.rev[t.id])||[];const n=t.rc+extra.length;const avg=((t.rate*t.rc+extra.reduce((a,r)=>a+r[1],0))/n).toFixed(1);
  const list=revs(t.id).slice().reverse();const dist=[5,4,3,2,1].map(k=>[k,Math.round(k==5?avg*12:k==4?24:k==3?8:k==2?3:1)]);const mx=Math.max(...dist.map(d=>d[1]));
@@ -217,17 +222,17 @@ function trainerProfile(t){const TR=allTr(t);const f=S.follow.includes(t.id),s=S
  return `<button class="back" onclick="open_(null)">${ic('back',18)}رجوع</button>
  <div class="card hero" style="--c1:${c[0]};--c2:#10131a"><div class="cover"></div><div class="body">${av(t.name,t.id,'xl')}
  <div class="nm">${t.name}</div><div class="hd">${t.user}</div>
- <div class="info">${pinI(t.gov)}<span class="meta">${starRow(t.rate,14)}<b style="color:var(--gold)">${t.rate}</b>(${t.rc} تقييم)</span></div>
+ <div class="info">${pinI(t.gov+"، "+t.c)}<span class="meta">${starRow(t.rate,14)}<b style="color:var(--gold)">${t.rate}</b>(${t.rc} تقييم)</span></div>
  <div class="kpi"><div><b>${t.yrs}</b><span>سنين خبرة</span></div><div><b>${t.fol+(f?1:0)}</b><span>متابع</span></div><div><b>${TR.length}</b><span>تحولات</span></div></div>
  <div class="acts"><button class="btn ${s?'on':''}" onclick="subscribe(${t.id})">${s?ic('check',18)+' مشترك':'اشتراك'}</button><button class="btn ghost" onclick="follow(${t.id})">${f?ic('check',18)+' متابَع':ic('plus',18)+' متابعة'}</button><button class="btn ghost sq" onclick="open_({chat:${t.id},title:'${t.name}'})" aria-label="شات">${ic('chat',22)}</button></div></div></div>
  <div class="card"><h3>${ic('wallet',18)}تفاصيل الاشتراك</h3>${t.price==null?'<div class="price" style="font-size:18px">السعر بيتحدد في الشات</div>':`<div class="price">${t.price} <small>جنيه / شهر</small></div>`}<div class="sub" style="font-size:14px;margin-top:6px">${t.det}</div></div>
  <div class="card"><h3>${ic('user',18)}نبذة تعريفية</h3><span class="tag ac">${t.yrs} سنين خبرة</span><div style="font-size:14.5px;margin-top:8px;color:#d7dae3">${t.bio}</div></div>
  <div class="card"><h3>${ic('cap',18)}الشهادات</h3>${t.certs.map(c=>`<div class="cert"><i>${ic('cap',17)}</i><div>${c}</div></div>`).join("")}</div>
  <h2>صور التحولات <span class="tag ac" style="margin:0 6px">${S.gender=="f"?"للإناث":"للذكور"}</span></h2>${TR.length?TR.map(x=>`<div class="card"><div class="ba"><div class="ph" style="background:linear-gradient(160deg,#4b5063,#1c2030)"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="38" r="15" fill="#fff"/><path d="M14 110c0-30 14-40 36-40s36 10 36 40z" fill="#fff"/></svg><span>قبل</span></div><div class="ph" style="background:linear-gradient(160deg,${col(t.id)},#161a24)"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="34" r="14" fill="#fff"/><path d="M6 110c2-34 18-44 44-44s42 10 44 44z" fill="#fff"/></svg><span>بعد</span></div></div><div class="row" style="margin-top:10px"><div class="grow name" style="font-size:15px">${x[0]}</div><span class="tag ac">خلال ${x[1]} شهور</span></div></div>`).join(""):`<div class="card sub" style="text-align:center">مفيش صور تحولات ${S.gender=="f"?"للإناث":"للذكور"} عند الكابتن ده لسه</div>`}${reviewsBlock(t)}`}
-function playerHome(){const L=T.filter(t=>(S.gov=="الكل"||t.gov==S.gov)&&(S.q==""||t.name.includes(S.q)||t.user.includes(S.q)));
- return `<div class="card"><div class="lbl" style="margin:0">دور على كابتن في محافظتك</div><select onchange="S.gov=this.value;save();render()"><option ${S.gov=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.gov?"selected":""}>${g}</option>`).join("")}</select>
+function playerHome(){const C=S.c||"مصر",G=(S.gov&&(C=="الكل"||(REG[C]||[]).includes(S.gov)))?S.gov:"الكل";const L=T.filter(t=>(C=="الكل"||t.c==C)&&(G=="الكل"||t.gov==G)&&(S.q==""||t.name.includes(S.q)||t.user.includes(S.q)));const regs=C=="الكل"?COUNTRIES.flatMap(k=>REG[k]):REG[C];
+ return `<div class="card"><div class="lbl" style="margin:0">دور على كابتن</div><div class="lbl">الدولة</div><select onchange="S.c=this.value;S.gov='الكل';save();render()"><option ${C=="الكل"?"selected":""}>الكل</option>${COUNTRIES.map(g=>`<option ${g==C?"selected":""}>${g}</option>`).join("")}</select><div class="lbl">المحافظة / المدينة</div><select onchange="S.gov=this.value;save();render()"><option ${G=="الكل"?"selected":""}>الكل</option>${regs.map(g=>`<option ${g==G?"selected":""}>${g}</option>`).join("")}</select>
  <div style="position:relative"><input placeholder="ابحث بالاسم" style="padding-inline-start:40px" value="${S.q}" oninput="S.q=this.value;save();clearTimeout(window.tm);window.tm=setTimeout(()=>{render();const e=$('#main input');e.focus();e.setSelectionRange(99,99)},300)"><span style="position:absolute;inset-inline-start:12px;top:16px;color:var(--mu)">${ic('search',19)}</span></div></div>
- <div class="sub" style="margin:var(--g2) 2px">${L.length} كابتن في ${S.gov=="الكل"?"كل المحافظات":S.gov}</div>${L.map(trainerCard).join("")||'<div class="card sub">مفيش كباتن في المحافظة دي لسه</div>'}`}
+ <div class="sub" style="margin:var(--g2) 2px">${L.length} كابتن في ${G!="الكل"?G:C!="الكل"?C:"كل الدول"}</div>${L.map(trainerCard).join("")||'<div class="card sub">مفيش كباتن هنا لسه</div>'}`}
 function walletView(bal,priv){return `<div class="wallet"><div style="font-weight:600">رصيد المحفظة</div><b>${bal} ج</b>${priv?`<div class="lock">${ic('lock',14)} ظاهر ليك انت بس</div>`:""}</div>
  <h2>${priv?"أرباحك":"شحن الرصيد"}</h2>${priv?'<div class="card sub">الأرباح بتتضاف من اشتراكات اللاعيبة.</div>':'<div class="row"><button class="btn grow" onclick="topup(100)">+100</button><button class="btn grow" onclick="topup(250)">+250</button><button class="btn grow" onclick="topup(500)">+500</button></div><div class="sub" style="margin-top:8px">الشحن تجريبي، مفيش فلوس حقيقية.</div>'}`}
 function playerProfile(){const m=S.me;return `<div class="card"><div class="row">${av(m.name,101,'sm',S.gender)}<div class="grow"><div class="name">${m.name}</div><div class="sub">لاعب</div><span class="tag ac">${S.gender=="f"?"أنثى":"ذكر"}</span></div></div>
@@ -289,7 +294,7 @@ function render(){$("#logo").innerHTML=ic("bolt",20);document.querySelector(".hr
  else if(S.tab=="wallet")h=walletView(p?S.wallP:S.wallT,!p);
  else h=p?playerProfile():trainerMine();
  $("#main").innerHTML=h;if(o&&o.chat)scrollTo(0,99999)}
-try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('role')){S.role=h.get('role');S.reg=true;S.gender=h.get('g')||S.gender||'m';S.tab=h.get('tab')||'home';S.open=h.get('open')?JSON.parse(h.get('open')):null}else if(h.get('signup')){S.reg=false;S.step=+h.get('signup');S.sr=h.get('sr')||S.sr;if(h.get('sg'))S.gender=h.get('sg')}}catch(e){}
+try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('role')){S.role=h.get('role');S.reg=true;S.gender=h.get('g')||S.gender||'m';S.tab=h.get('tab')||'home';if(h.get('c'))S.c=h.get('c');S.open=h.get('open')?JSON.parse(h.get('open')):null}else if(h.get('signup')){S.reg=false;S.step=+h.get('signup');S.sr=h.get('sr')||S.sr;if(h.get('sg'))S.gender=h.get('sg')}}catch(e){}
 render();
 if(location.hash.includes("menu=1"))openMenu();
 </script>
