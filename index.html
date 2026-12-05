@@ -216,7 +216,7 @@ function playerProfile(){const m=S.me;return `<div class="card"><div class="row"
  <div class="lbl" style="margin-top:12px">المحافظة</div><select onchange="S.me.gov=this.value;save()">${GOVS.map(g=>`<option ${g==m.gov?"selected":""}>${g}</option>`).join("")}</select>
  <div class="lbl">أقصى مبلغ اشتراك أقدر أدفعه (جنيه / شهر) - يظهر للكباتن</div><input type="number" value="${m.max}" onchange="S.me.max=+this.value;save();toast('تم الحفظ')"></div>
  <div class="card row">${ic('wallet',22)}<div class="name">محفظتي: ${S.wallP} ج</div></div>
- <button class="btn ghost full" style="margin:0 0 4px" onclick="resetReg()">إعادة التسجيل</button><h2>اشتراكاتي</h2>${S.sub.map(i=>{const t=T.find(x=>x.id==i);return `<div class="card row tap" onclick="open_({t:${i}})">${av(t.name,i,'sm')}<div class="name">${t.name}</div></div>`}).join("")||'<div class="sub">لسه مفيش اشتراكات</div>'}`}
+ <h2>اشتراكاتي</h2>${S.sub.map(i=>{const t=T.find(x=>x.id==i);return `<div class="card row tap" onclick="open_({t:${i}})">${av(t.name,i,'sm')}<div class="name">${t.name}</div></div>`}).join("")||'<div class="sub">لسه مفيش اشتراكات</div>'}`}
 function chatsList(){const keys=Object.keys(S.chat);return keys.map(k=>{const name=S.role=="player"?T.find(x=>x.id==k).name:P.find(x=>x.id==k).name;const l=S.chat[k].slice(-1)[0];return `<div class="card row tap" onclick="open_({chat:${k},title:'${name}'})">${av(name,+k)}<div class="grow"><div class="name">${name}</div><div class="sub">${l?l[1]:""}</div></div></div>`}).join("")||'<div class="card sub">مفيش محادثات</div>'}
 function trainerHome(){const L=P.filter(p=>S.pg=="الكل"||p.gov==S.pg);
  return `<div class="card"><div class="lbl" style="margin:0">لاعيبة بيدوروا على كابتن</div><select onchange="S.pg=this.value;save();render()"><option ${S.pg=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.pg?"selected":""}>${g}</option>`).join("")}</select></div>
@@ -234,7 +234,6 @@ function trainerMine(){const x=S.tp;return `<div class="card"><div class="row">$
  <div class="row"><input id="nc" placeholder="اسم شهادة جديدة" style="margin:0"><button class="btn sm" onclick="addCert()">إضافة</button></div>
  <div class="lbl">سنين الخبرة</div><input type="number" value="6">
  <button class="btn full" onclick="toast('تم الحفظ (تجريبي)')">حفظ</button></div>
- <button class="btn ghost full" onclick="resetReg()">إعادة التسجيل</button>
  <div class="card"><h3>${ic('plus',18)}إضافة صورة تحول (قبل / بعد)</h3>
  <button class="btn ghost full" style="margin:0 0 6px" onclick="toast('رفع الصور في النسخة الحقيقية')">اختار صور قبل وبعد</button>
  <div class="lbl">اسم العميل</div><input value="${S.ntn||''}" oninput="S.ntn=this.value;save()" placeholder="اسم العميل">
