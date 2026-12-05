@@ -4,56 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>كابتن - سوق مدربين الجيم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#0b0d12;--s1:#12151c;--s2:#181c26;--s3:#222735;--line:#252b3a;--tx:#f3f4f7;--mu:#98a1b5;--ac:#ff7a1a;--ac2:#ff9a4d;--gold:#ffc233;--ok:#2fbf71;
+--r:18px;--sh:0 6px 22px rgba(0,0,0,.35);--g1:8px;--g2:12px;--g3:16px;--g4:24px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#0f1115;color:#f2f2f2}
-#app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:76px;position:relative}
-header{position:sticky;top:0;z-index:5;background:#161a22;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #262c38}
-header h1{font-size:18px;margin:0;color:#ff7a1a}
-.role{display:flex;background:#0f1115;border-radius:20px;padding:3px}
-.role button{border:0;background:none;color:#aaa;padding:6px 14px;border-radius:16px;font:inherit;font-size:13px}
-.role button.on{background:#ff7a1a;color:#fff}
-main{padding:14px}
-.card{background:#1a1f2a;border-radius:16px;padding:14px;margin-bottom:12px}
-.row{display:flex;align-items:center;gap:10px}
-.av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;color:#fff;flex:none}
-.av.big{width:84px;height:84px;font-size:32px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.55}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:88px;position:relative}
+svg{display:block;flex:none}
+.demo{background:#2a2111;color:var(--gold);font-size:11.5px;text-align:center;padding:4px;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px var(--g3);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;font-weight:800;display:flex;align-items:center;gap:8px}
+header h1 .lg{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#e2530b);display:flex;align-items:center;justify-content:center;color:#fff}
+.role{display:flex;background:var(--s2);border:1px solid var(--line);border-radius:22px;padding:3px}
+.role button{border:0;background:none;color:var(--mu);padding:5px 16px;border-radius:18px;font:inherit;font-size:13px;font-weight:600}
+.role button.on{background:var(--ac);color:#fff;box-shadow:0 2px 10px rgba(255,122,26,.4)}
+main{padding:var(--g3)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:var(--g3);margin-bottom:var(--g2);box-shadow:var(--sh)}
+.card.tap:active{transform:scale(.99)}
+.row{display:flex;align-items:center;gap:var(--g2)}
 .grow{flex:1;min-width:0}
-.name{font-weight:bold;font-size:16px}
-.sub{color:#9aa3b5;font-size:13px}
-.btn{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:14px;background:#ff7a1a;color:#fff}
-.btn.ghost{background:#262c38;color:#f2f2f2}
-.btn.on{background:#2e7d4f}
-.btn.sm{padding:6px 12px;font-size:13px}
-.btn.full{width:100%;margin-top:8px}
-.tag{display:inline-block;background:#262c38;border-radius:10px;padding:3px 9px;font-size:12px;margin:2px 0 2px 4px}
-.stars{color:#ffc233;letter-spacing:1px}
-select,input,textarea{width:100%;background:#0f1115;border:1px solid #333b4b;color:#fff;border-radius:12px;padding:10px;font:inherit;margin:6px 0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#161a22;border-top:1px solid #262c38;display:flex;justify-content:space-around;max-width:480px;margin:0 auto;padding:6px 0}
-nav button{background:none;border:0;color:#8a93a6;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px}
-nav button.on{color:#ff7a1a}
-nav span{font-size:20px}
-h2{font-size:16px;margin:16px 0 8px}
-.ba{display:flex;gap:6px}
-.ba .ph{flex:1;height:110px;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding:6px;font-size:12px;color:#fff}
-.bubble{max-width:80%;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px}
-.me{background:#ff7a1a;margin-inline-start:auto;border-end-end-radius:2px}
-.them{background:#262c38;border-end-start-radius:2px}
+.av{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;position:relative;box-shadow:0 0 0 2px var(--s1),0 0 0 3.5px rgba(255,255,255,.12)}
+.av.sm{width:38px;height:38px}
+.av svg{width:100%;height:100%}
+.name{font-weight:700;font-size:16px}
+.sub{color:var(--mu);font-size:13px}
+.ic{display:inline-flex;vertical-align:middle}
+.meta{display:flex;align-items:center;gap:5px;color:var(--mu);font-size:12.5px}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-size:14.5px;font-weight:700;background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 14px rgba(255,122,26,.3)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--s2);color:var(--tx);box-shadow:none;border:1px solid var(--line)}
+.btn.on{background:rgba(47,191,113,.15);color:var(--ok);box-shadow:none;border:1px solid rgba(47,191,113,.4)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:11px}
+.btn.full{width:100%;margin-top:var(--g2)}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:12.5px;margin:2px 0 2px 5px;font-weight:600}
+.tag.ac{color:var(--ac2);border-color:rgba(255,122,26,.35);background:rgba(255,122,26,.08)}
+.tag.gd{color:var(--gold);border-color:rgba(255,194,51,.3);background:rgba(255,194,51,.07)}
+.stars{display:inline-flex;gap:1px;vertical-align:middle}
+select,input,textarea{width:100%;background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:13px;padding:11px 13px;font:inherit;margin:6px 0;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--ac)}
+.lbl{color:var(--mu);font-size:12.5px;font-weight:600;margin-top:6px}
+h2{font-size:17px;margin:var(--g4) 0 var(--g2);font-weight:800;display:flex;align-items:center;gap:8px}
+h2:before{content:"";width:4px;height:18px;border-radius:3px;background:var(--ac)}
+h3{margin:0 0 var(--g2);font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--ac2)}
+.back{background:none;border:0;color:var(--ac2);font:inherit;font-weight:700;padding:0 0 var(--g2);display:inline-flex;align-items:center;gap:4px}
+.hero{padding:0;overflow:hidden}
+.cover{height:112px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18),transparent 45%),linear-gradient(135deg,var(--c1),var(--c2));position:relative}
+.cover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
+.hero .body{padding:0 var(--g3) var(--g3);text-align:center}
+.hero .av.xl{width:104px;height:104px;margin:-52px auto 0;box-shadow:0 0 0 4px var(--s1),0 0 0 6px var(--ac),0 8px 24px rgba(0,0,0,.5)}
+.hero .nm{font-size:21px;font-weight:800;margin-top:var(--g2)}
+.hero .hd{color:var(--ac2);font-weight:600;font-size:14px;direction:ltr}
+.hero .info{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:var(--g2)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g1);margin-top:var(--g3)}
+.kpi div{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:9px 4px}
+.kpi b{display:block;font-size:17px}
+.kpi span{font-size:11.5px;color:var(--mu)}
+.acts{display:flex;gap:var(--g1);margin-top:var(--g3)}
+.acts .btn{flex:1}
+.acts .btn.sq{flex:none;width:48px;padding:0}
+.price{font-size:26px;font-weight:800;color:var(--ac2)}
+.price small{font-size:13px;color:var(--mu);font-weight:600}
+.cert{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.cert:last-child{border:0}
+.cert i{width:30px;height:30px;border-radius:10px;background:rgba(255,194,51,.1);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+.ba{display:flex;gap:var(--g1)}
+.ba .ph{flex:1;height:130px;border-radius:14px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-size:12px;font-weight:700;color:#fff;position:relative;overflow:hidden}
+.ba .ph svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.ba .ph span{position:relative;background:rgba(0,0,0,.45);border-radius:10px;padding:2px 12px}
+.bubble{max-width:80%;padding:9px 13px;border-radius:16px;margin:6px 0;font-size:14.5px}
+.me{background:linear-gradient(135deg,var(--ac2),var(--ac));margin-inline-start:auto;border-end-end-radius:4px}
+.them{background:var(--s2);border:1px solid var(--line);border-end-start-radius:4px}
 .chatbox{display:flex;flex-direction:column}
-.send{display:flex;gap:8px;position:sticky;bottom:70px;background:#0f1115;padding:6px 0}
+.send{display:flex;gap:8px;position:sticky;bottom:78px;background:var(--bg);padding:8px 0}
 .send input{margin:0}
-.wallet{background:linear-gradient(135deg,#ff7a1a,#c2410c);border-radius:18px;padding:20px;text-align:center}
-.wallet b{font-size:34px;display:block;margin:6px 0}
-.lock{font-size:12px;opacity:.85}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#2e7d4f;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9}
-.back{background:none;border:0;color:#ff7a1a;font:inherit;padding:0 0 8px}
-.demo{background:#3a2a10;color:#ffc233;font-size:12px;text-align:center;padding:5px}
+.wallet{background:linear-gradient(135deg,var(--ac2),#c2410c);border-radius:22px;padding:24px;text-align:center;box-shadow:0 12px 30px rgba(255,122,26,.25);position:relative;overflow:hidden}
+.wallet:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1);top:-70px;left:-50px}
+.wallet b{font-size:38px;display:block;margin:4px 0;font-weight:800}
+.lock{font-size:12.5px;opacity:.9;display:inline-flex;gap:5px;align-items:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(18,21,28,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;max-width:480px;margin:0 auto;padding:7px 8px 10px}
+nav button{background:none;border:0;color:var(--mu);font:inherit;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 12px;border-radius:14px;position:relative}
+nav button.on{color:var(--ac2)}
+nav button.on:before{content:"";position:absolute;top:-8px;width:26px;height:3px;border-radius:3px;background:var(--ac)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 20px;border-radius:22px;font-size:14px;font-weight:700;z-index:30;box-shadow:var(--sh)}
+.rv .big{font-size:44px;font-weight:800;color:var(--gold);line-height:1}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu);margin:3px 0}
+.bar i{flex:1;height:6px;border-radius:4px;background:var(--s3);overflow:hidden;display:block}
+.bar i b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ac));border-radius:4px}
+.rate-star{background:none;border:0;padding:2px;color:var(--s3)}
+.rate-star.on{color:var(--gold)}
 </style>
 </head>
 <body>
 <div id="app">
 <div class="demo">نسخة تجريبية: البيانات والدفع والشات شكلها بس</div>
-<header><h1>🏋️ كابتن</h1>
+<header><h1><span class="lg" id="logo"></span>كابتن</h1>
 <div class="role"><button id="rp" onclick="setRole('player')">لاعب</button><button id="rt" onclick="setRole('trainer')">مدرب</button></div></header>
 <main id="main"></main>
 <nav id="nav"></nav>
@@ -83,9 +130,39 @@ function addCert(){const i=$("#nc");if(!i.value.trim())return;S.tp.certs.push(i.
 function delCert(n){S.tp.certs.splice(n,1);save();render()}
 const save=()=>localStorage.setItem("capS",JSON.stringify(S));
 const $=s=>document.querySelector(s);
+const IC={
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+wallet:'<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+cap:'<path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+back:'<path d="m9 6 6 6-6 6"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+bolt:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+send:'<path d="m21 3-9.5 18-2.2-7.8L3 11z"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
+function ic(n,sz,fill){sz=sz||20;return `<span class="ic"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${fill||'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg></span>`}
+function starSvg(f,sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="${f?'#ffc233':'#2b3142'}"/></svg>`}
+function starRow(r,sz){sz=sz||15;let h="";for(let i=1;i<=5;i++)h+=starSvg(i<=Math.round(r),sz);return `<span class="stars">${h}</span>`}
+const SKIN=["#f2c9a5","#e0a97f","#c98a5e","#a96b45"],HAIR=["#1b1512","#2d1f17","#4a3426","#0f0f12"],SHIRT=[["#ff7a1a","#c2410c"],["#3a86ff","#1e4fb3"],["#2fbf71","#157a45"],["#9b5de5","#5f2fa8"],["#e63946","#a21f2b"],["#17bebb","#0d7370"]];
+function avSvg(id,n){const sk=SKIN[id%4],hr=HAIR[(id*3)%4],sh=SHIRT[id%6],bg=SHIRT[(id+2)%6];const u="a"+id+"_"+(n||0);
+ return `<svg viewBox="0 0 100 100"><defs><linearGradient id="b${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[0]}" stop-opacity=".55"/><stop offset="1" stop-color="#10131a"/></linearGradient><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh[0]}"/><stop offset="1" stop-color="${sh[1]}"/></linearGradient></defs>
+ <rect width="100" height="100" fill="url(#b${u})"/><circle cx="76" cy="22" r="26" fill="#fff" opacity=".07"/>
+ <path d="M12 104c2-22 16-30 38-30s36 8 38 30z" fill="url(#s${u})"/><path d="M40 74l10 12 10-12" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/>
+ <rect x="43" y="58" width="14" height="18" rx="6" fill="${sk}"/><rect x="43" y="66" width="14" height="6" fill="rgba(0,0,0,.14)"/>
+ <ellipse cx="50" cy="44" rx="17" ry="20" fill="${sk}"/><ellipse cx="33.5" cy="46" rx="3" ry="4.5" fill="${sk}"/><ellipse cx="66.5" cy="46" rx="3" ry="4.5" fill="${sk}"/>
+ <path d="M32 42c-2-17 10-25 20-24 12 1 18 10 16 24-3-8-8-12-18-12-8 0-14 4-18 12z" fill="${hr}"/>
+ ${id%3==0?`<path d="M36 55c3 10 8 14 14 14s11-4 14-14c-3 4-8 6-14 6s-11-2-14-6z" fill="${hr}" opacity=".85"/>`:""}
+ <circle cx="43.5" cy="46" r="1.7" fill="#1a1a1a"/><circle cx="56.5" cy="46" r="1.7" fill="#1a1a1a"/><path d="M45 56q5 3.5 10 0" stroke="rgba(0,0,0,.45)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`}
 const col=id=>COL[id%COL.length];
-const av=(n,id,b)=>`<div class="av ${b?'big':''}" style="background:${col(id)}">${n.replace("كابتن ","").trim()[0]}</div>`;
-const stars=r=>`<span class="stars">${"★".repeat(Math.round(r))}${"☆".repeat(5-Math.round(r))}</span> ${r}`;
+let AVN=0;
+const av=(n,id,b)=>`<div class="av ${b=='xl'?'xl':b==='sm'?'sm':''}">${avSvg(id,++AVN)}</div>`;
+const stars=r=>`${starRow(r,14)} <b style="font-size:13px;color:var(--gold)">${r}</b>`;
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 function setRole(r){S.role=r;S.tab="home";S.open=null;save();render()}
 function go(t){S.tab=t;S.open=null;save();render()}
@@ -98,61 +175,65 @@ function topup(n){if(S.role=="player")S.wallP+=n;else S.wallT+=n;save();render()
 function send(key){const i=$("#msg");if(!i.value.trim())return;(S.chat[key]=S.chat[key]||[]).push(["me",i.value]);
  const rep=S.role=="player"?["تمام، ممكن نبدأ من الأسبوع الجاي","السعر ثابت والمتابعة يومية","ابعتلي صورة ليك ووزنك وطولك"]:["أهلاً كابتن، السعر مناسب ليا","ممكن نتكلم عن البرنامج؟","أنا جاهز أبدأ"];
  const m=i.value;save();render();setTimeout(()=>{S.chat[key].push(["them",rep[m.length%3]]);save();if(S.open&&S.open.chat==key)render()},900)}
+const pinI=(g)=>`<span class="meta">${ic('pin',14)}${g}</span>`;
 function chatView(key,title,id){const msgs=S.chat[key]||[];
- return `<button class="back" onclick="open_(S.role=='player'?{t:${key}}:{p:${key}})">› رجوع</button><div class="row card">${av(title,id)}<div class="name">${title}</div></div>
+ return `<button class="back" onclick="open_(S.role=='player'?{t:${key}}:{p:${key}})">${ic('back',18)}رجوع</button><div class="row card">${av(title,id)}<div class="name">${title}</div></div>
  <div class="chatbox">${msgs.map(m=>`<div class="bubble ${m[0]}">${m[1]}</div>`).join("")||'<div class="sub">ابدأ المحادثة</div>'}</div>
- <div class="send"><input id="msg" placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send(${key})"><button class="btn" onclick="send(${key})">إرسال</button></div>`}
-function trainerCard(t){return `<div class="card" onclick="open_({t:${t.id}})"><div class="row">${av(t.name,t.id)}<div class="grow"><div class="name">${t.name}</div><div class="sub">${t.user} · ${t.gov}</div><div>${stars(t.rate)} <span class="sub">(${t.rc})</span></div></div></div>
- <div style="margin-top:8px"><span class="tag">${t.yrs} سنين خبرة</span><span class="tag">${t.price==null?"السعر بعد الاتفاق":t.price+" ج/شهر"}</span></div></div>`}
+ <div class="send"><input id="msg" placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send(${key})"><button class="btn" style="padding:0 16px" onclick="send(${key})">${ic('send',20)}</button></div>`}
 const SAMPLE_REV=[["محمود علي",5,"كابتن محترم جداً والنتيجة ظهرت من أول شهرين","قبل أسبوعين"],["كريم حسن",4,"برنامج ممتاز ومتابعة كويسة، بس الرد أحياناً بيتأخر","قبل شهر"],["عمر خالد",5,"أحسن كابتن تعاملت معاه، ينصح بيه","قبل شهرين"]];
 function revs(id){return SAMPLE_REV.concat((S.rev&&S.rev[id])||[])}
 function setStar(n){S.rvs=n;save();render()}
 function addReview(id){const c=(S.rvc||"").trim();S.rev=S.rev||{};(S.rev[id]=S.rev[id]||[]).push([S.me.name,S.rvs||5,c,"دلوقتي"]);S.rvc="";S.rvs=5;save();render();toast("تم إضافة تقييمك")}
+function trainerCard(t){return `<div class="card tap" onclick="open_({t:${t.id}})"><div class="row">${av(t.name,t.id)}<div class="grow"><div class="name">${t.name}</div><div class="sub" style="direction:ltr;text-align:right">${t.user}</div><div class="row" style="gap:10px;margin-top:2px">${pinI(t.gov)}<span>${stars(t.rate)} <span class="sub">(${t.rc})</span></span></div></div></div>
+ <div style="margin-top:10px"><span class="tag">${t.yrs} سنين خبرة</span><span class="tag ${t.price==null?'':'ac'}">${t.price==null?"السعر بعد الاتفاق":t.price+" ج/شهر"}</span></div></div>`}
 function reviewsBlock(t){const extra=(S.rev&&S.rev[t.id])||[];const n=t.rc+extra.length;const avg=((t.rate*t.rc+extra.reduce((a,r)=>a+r[1],0))/n).toFixed(1);
- const list=revs(t.id).slice().reverse();
- return `<h2>تقييمات الكابتن</h2><div class="card"><div class="row"><div style="font-size:38px;font-weight:bold;color:#ffc233">${avg}</div><div><div class="stars" style="font-size:18px">${"★".repeat(Math.round(avg))}${"☆".repeat(5-Math.round(avg))}</div><div class="sub">${n} تقييم</div></div></div></div>
- ${S.role=="player"?`<div class="card"><div class="name">قيّم الكابتن</div><div style="font-size:30px;color:#ffc233;margin:6px 0">${[1,2,3,4,5].map(i=>`<span onclick="setStar(${i})" style="cursor:pointer">${i<=(S.rvs||5)?"★":"☆"}</span>`).join("")}</div><textarea rows="2" placeholder="اكتب تعليقك (اختياري)" oninput="S.rvc=this.value;save()">${S.rvc||""}</textarea><button class="btn full" onclick="addReview(${t.id})">إرسال التقييم</button></div>`:""}
- ${list.map(r=>`<div class="card"><div class="row"><div class="av" style="width:36px;height:36px;font-size:15px;background:${col(r[0].length)}">${r[0][0]}</div><div class="grow"><div class="name" style="font-size:14px">${r[0]}</div><span class="stars">${"★".repeat(r[1])}${"☆".repeat(5-r[1])}</span></div><div class="sub">${r[3]}</div></div>${r[2]?`<div style="margin-top:8px;font-size:14px">${r[2]}</div>`:""}</div>`).join("")}`}
-function trainerProfile(t){const f=S.follow.includes(t.id),s=S.sub.includes(t.id);
- return `<button class="back" onclick="open_(null)">› رجوع</button>
- <div class="card"><div class="row">${av(t.name,t.id,1)}<div class="grow"><div class="name">${t.name}</div><div class="sub">${t.user}</div><div>${stars(t.rate)} <span class="sub">(${t.rc} تقييم)</span></div><div class="sub">📍 ${t.gov} · ${t.fol+(f?1:0)} متابع</div></div></div>
- <div class="row" style="margin-top:12px"><button class="btn grow ${s?'on':''}" onclick="subscribe(${t.id})">${s?"✓ مشترك":"اشتراك"}</button><button class="btn ghost grow" onclick="follow(${t.id})">${f?"✓ متابَع":"+ متابعة"}</button><button class="btn ghost" onclick="open_({chat:${t.id},title:'${t.name}'})">💬 شات</button></div></div>
- <div class="card"><h2 style="margin-top:0">تفاصيل الاشتراك</h2><div class="name" style="color:#ff7a1a">${t.price==null?"السعر بيتحدد في الشات":t.price+" جنيه / شهر"}</div><div class="sub" style="font-size:14px;margin-top:6px">${t.det}</div></div>
- <div class="card"><h2 style="margin-top:0">نبذة تعريفية</h2><span class="tag">${t.yrs} سنين خبرة</span><div class="sub" style="font-size:14px;margin-top:6px">${t.bio}</div></div>
- <div class="card"><h2 style="margin-top:0">الشهادات</h2>${t.certs.map(c=>`<div class="row" style="padding:6px 0"><span>🎓</span><div>${c}</div></div>`).join("")}</div>
- <h2>صور التحولات</h2>${t.tr.map(x=>`<div class="card"><div class="ba"><div class="ph" style="background:linear-gradient(160deg,#555,#2a2a2a)">قبل</div><div class="ph" style="background:linear-gradient(160deg,${col(t.id)},#222)">بعد</div></div><div class="row" style="margin-top:8px"><div class="grow name">${x[0]}</div><span class="tag">خلال ${x[1]} شهور</span></div></div>`).join("")}${reviewsBlock(t)}`}
+ const list=revs(t.id).slice().reverse();const dist=[5,4,3,2,1].map(k=>[k,Math.round(k==5?avg*12:k==4?24:k==3?8:k==2?3:1)]);const mx=Math.max(...dist.map(d=>d[1]));
+ return `<h2>تقييمات الكابتن</h2><div class="card rv"><div class="row" style="gap:16px"><div style="text-align:center"><div class="big">${avg}</div>${starRow(avg,16)}<div class="sub" style="margin-top:2px">${n} تقييم</div></div><div class="grow">${dist.map(d=>`<div class="bar"><span>${d[0]}</span><i><b style="width:${Math.round(d[1]/mx*100)}%"></b></i></div>`).join("")}</div></div></div>
+ ${S.role=="player"?`<div class="card"><h3>قيّم الكابتن</h3><div class="row" style="gap:2px;margin:2px 0 4px">${[1,2,3,4,5].map(i=>`<button class="rate-star ${i<=(S.rvs||5)?'on':''}" onclick="setStar(${i})">${starSvg(1,34).replace('#ffc233','currentColor').replace('fill="currentColor"','fill="currentColor"')}</button>`).join("")}</div><textarea rows="2" placeholder="اكتب تعليقك (اختياري)" oninput="S.rvc=this.value;save()">${S.rvc||""}</textarea><button class="btn full" onclick="addReview(${t.id})">إرسال التقييم</button></div>`:""}
+ ${list.map(r=>`<div class="card"><div class="row"><div class="av sm">${avSvg(r[0].length*7,++AVN)}</div><div class="grow"><div class="name" style="font-size:14.5px">${r[0]}</div>${starRow(r[1],13)}</div><div class="meta">${ic('cal',13)}${r[3]}</div></div>${r[2]?`<div style="margin-top:10px;font-size:14.5px;color:#d7dae3">${r[2]}</div>`:""}</div>`).join("")}`}
+function trainerProfile(t){const f=S.follow.includes(t.id),s=S.sub.includes(t.id);const c=SHIRT[t.id%6];
+ return `<button class="back" onclick="open_(null)">${ic('back',18)}رجوع</button>
+ <div class="card hero" style="--c1:${c[0]};--c2:#10131a"><div class="cover"></div><div class="body">${av(t.name,t.id,'xl')}
+ <div class="nm">${t.name}</div><div class="hd">${t.user}</div>
+ <div class="info">${pinI(t.gov)}<span class="meta">${starRow(t.rate,14)}<b style="color:var(--gold)">${t.rate}</b>(${t.rc} تقييم)</span></div>
+ <div class="kpi"><div><b>${t.yrs}</b><span>سنين خبرة</span></div><div><b>${t.fol+(f?1:0)}</b><span>متابع</span></div><div><b>${t.tr.length}</b><span>تحولات</span></div></div>
+ <div class="acts"><button class="btn ${s?'on':''}" onclick="subscribe(${t.id})">${s?ic('check',18)+' مشترك':'اشتراك'}</button><button class="btn ghost" onclick="follow(${t.id})">${f?ic('check',18)+' متابَع':ic('plus',18)+' متابعة'}</button><button class="btn ghost sq" onclick="open_({chat:${t.id},title:'${t.name}'})" aria-label="شات">${ic('chat',22)}</button></div></div></div>
+ <div class="card"><h3>${ic('wallet',18)}تفاصيل الاشتراك</h3>${t.price==null?'<div class="price" style="font-size:18px">السعر بيتحدد في الشات</div>':`<div class="price">${t.price} <small>جنيه / شهر</small></div>`}<div class="sub" style="font-size:14px;margin-top:6px">${t.det}</div></div>
+ <div class="card"><h3>${ic('user',18)}نبذة تعريفية</h3><span class="tag ac">${t.yrs} سنين خبرة</span><div style="font-size:14.5px;margin-top:8px;color:#d7dae3">${t.bio}</div></div>
+ <div class="card"><h3>${ic('cap',18)}الشهادات</h3>${t.certs.map(c=>`<div class="cert"><i>${ic('cap',17)}</i><div>${c}</div></div>`).join("")}</div>
+ <h2>صور التحولات</h2>${t.tr.map(x=>`<div class="card"><div class="ba"><div class="ph" style="background:linear-gradient(160deg,#4b5063,#1c2030)"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="38" r="15" fill="#fff"/><path d="M14 110c0-30 14-40 36-40s36 10 36 40z" fill="#fff"/></svg><span>قبل</span></div><div class="ph" style="background:linear-gradient(160deg,${col(t.id)},#161a24)"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="34" r="14" fill="#fff"/><path d="M6 110c2-34 18-44 44-44s42 10 44 44z" fill="#fff"/></svg><span>بعد</span></div></div><div class="row" style="margin-top:10px"><div class="grow name" style="font-size:15px">${x[0]}</div><span class="tag ac">خلال ${x[1]} شهور</span></div></div>`).join("")}${reviewsBlock(t)}`}
 function playerHome(){const L=T.filter(t=>(S.gov=="الكل"||t.gov==S.gov)&&(S.q==""||t.name.includes(S.q)||t.user.includes(S.q)));
- return `<div class="card"><div class="sub">دور على كابتن في محافظتك</div><select onchange="S.gov=this.value;save();render()"><option ${S.gov=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.gov?"selected":""}>${g}</option>`).join("")}</select>
- <input placeholder="🔍 ابحث بالاسم" value="${S.q}" oninput="S.q=this.value;save();clearTimeout(window.tm);window.tm=setTimeout(()=>{render();const e=$('#main input');e.focus();e.setSelectionRange(99,99)},300)"></div>
- <div class="sub" style="margin-bottom:8px">${L.length} كابتن في ${S.gov=="الكل"?"كل المحافظات":S.gov}</div>${L.map(trainerCard).join("")||'<div class="card sub">مفيش كباتن في المحافظة دي لسه</div>'}`}
-function walletView(bal,priv){return `<div class="wallet"><div>رصيد المحفظة</div><b>${bal} ج</b>${priv?'<div class="lock">🔒 ظاهر ليك انت بس</div>':""}</div>
+ return `<div class="card"><div class="lbl" style="margin:0">دور على كابتن في محافظتك</div><select onchange="S.gov=this.value;save();render()"><option ${S.gov=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.gov?"selected":""}>${g}</option>`).join("")}</select>
+ <div style="position:relative"><input placeholder="ابحث بالاسم" style="padding-inline-start:40px" value="${S.q}" oninput="S.q=this.value;save();clearTimeout(window.tm);window.tm=setTimeout(()=>{render();const e=$('#main input');e.focus();e.setSelectionRange(99,99)},300)"><span style="position:absolute;inset-inline-start:12px;top:16px;color:var(--mu)">${ic('search',19)}</span></div></div>
+ <div class="sub" style="margin:var(--g2) 2px">${L.length} كابتن في ${S.gov=="الكل"?"كل المحافظات":S.gov}</div>${L.map(trainerCard).join("")||'<div class="card sub">مفيش كباتن في المحافظة دي لسه</div>'}`}
+function walletView(bal,priv){return `<div class="wallet"><div style="font-weight:600">رصيد المحفظة</div><b>${bal} ج</b>${priv?`<div class="lock">${ic('lock',14)} ظاهر ليك انت بس</div>`:""}</div>
  <h2>${priv?"أرباحك":"شحن الرصيد"}</h2>${priv?'<div class="card sub">الأرباح بتتضاف من اشتراكات اللاعيبة.</div>':'<div class="row"><button class="btn grow" onclick="topup(100)">+100</button><button class="btn grow" onclick="topup(250)">+250</button><button class="btn grow" onclick="topup(500)">+500</button></div><div class="sub" style="margin-top:8px">الشحن تجريبي، مفيش فلوس حقيقية.</div>'}`}
-function playerProfile(){const m=S.me;return `<div class="card"><div class="row">${av(m.name,101,1)}<div class="grow"><div class="name">${m.name}</div><div class="sub">لاعب</div></div></div>
- <div class="sub" style="margin-top:10px">المحافظة</div><select onchange="S.me.gov=this.value;save()">${GOVS.map(g=>`<option ${g==m.gov?"selected":""}>${g}</option>`).join("")}</select>
- <div class="sub">أقصى مبلغ اشتراك أقدر أدفعه (جنيه / شهر) - يظهر للكباتن</div><input type="number" value="${m.max}" onchange="S.me.max=+this.value;save();toast('تم الحفظ')"></div>
- <div class="card"><div class="name">محفظتي: ${S.wallP} ج</div></div>
- <h2>اشتراكاتي</h2>${S.sub.map(i=>{const t=T.find(x=>x.id==i);return `<div class="card row" onclick="open_({t:${i}})">${av(t.name,i)}<div class="name">${t.name}</div></div>`}).join("")||'<div class="sub">لسه مفيش اشتراكات</div>'}`}
-function chatsList(){const keys=Object.keys(S.chat);return keys.map(k=>{const name=S.role=="player"?T.find(x=>x.id==k).name:P.find(x=>x.id==k).name;const l=S.chat[k].slice(-1)[0];return `<div class="card row" onclick="open_({chat:${k},title:'${name}'})">${av(name,+k)}<div class="grow"><div class="name">${name}</div><div class="sub">${l?l[1]:""}</div></div></div>`}).join("")||'<div class="card sub">مفيش محادثات</div>'}
+function playerProfile(){const m=S.me;return `<div class="card"><div class="row">${av(m.name,101,'sm')}<div class="grow"><div class="name">${m.name}</div><div class="sub">لاعب</div></div></div>
+ <div class="lbl" style="margin-top:12px">المحافظة</div><select onchange="S.me.gov=this.value;save()">${GOVS.map(g=>`<option ${g==m.gov?"selected":""}>${g}</option>`).join("")}</select>
+ <div class="lbl">أقصى مبلغ اشتراك أقدر أدفعه (جنيه / شهر) - يظهر للكباتن</div><input type="number" value="${m.max}" onchange="S.me.max=+this.value;save();toast('تم الحفظ')"></div>
+ <div class="card row">${ic('wallet',22)}<div class="name">محفظتي: ${S.wallP} ج</div></div>
+ <h2>اشتراكاتي</h2>${S.sub.map(i=>{const t=T.find(x=>x.id==i);return `<div class="card row tap" onclick="open_({t:${i}})">${av(t.name,i,'sm')}<div class="name">${t.name}</div></div>`}).join("")||'<div class="sub">لسه مفيش اشتراكات</div>'}`}
+function chatsList(){const keys=Object.keys(S.chat);return keys.map(k=>{const name=S.role=="player"?T.find(x=>x.id==k).name:P.find(x=>x.id==k).name;const l=S.chat[k].slice(-1)[0];return `<div class="card row tap" onclick="open_({chat:${k},title:'${name}'})">${av(name,+k)}<div class="grow"><div class="name">${name}</div><div class="sub">${l?l[1]:""}</div></div></div>`}).join("")||'<div class="card sub">مفيش محادثات</div>'}
 function trainerHome(){const L=P.filter(p=>S.pg=="الكل"||p.gov==S.pg);
- return `<div class="card"><div class="sub">لاعيبة بيدوروا على كابتن</div><select onchange="S.pg=this.value;save();render()"><option ${S.pg=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.pg?"selected":""}>${g}</option>`).join("")}</select></div>
- ${L.map(p=>`<div class="card" onclick="open_({p:${p.id}})"><div class="row">${av(p.name,p.id)}<div class="grow"><div class="name">${p.name}</div><div class="sub">📍 ${p.gov} · ${p.goal}</div></div><span class="tag" style="color:#ffc233">حتى ${p.max} ج</span></div></div>`).join("")}`}
-function playerDetail(p){return `<button class="back" onclick="open_(null)">› رجوع</button><div class="card"><div class="row">${av(p.name,p.id,1)}<div class="grow"><div class="name">${p.name}</div><div class="sub">📍 ${p.gov}</div></div></div>
- <div style="margin-top:10px"><span class="tag">الهدف: ${p.goal}</span><span class="tag">المستوى: ${p.lvl}</span></div>
- <div class="card" style="background:#0f1115;margin-top:10px"><div class="sub">أقصى مبلغ اشتراك</div><div class="name" style="color:#ffc233">${p.max} جنيه / شهر</div></div>
- <button class="btn full" onclick="open_({chat:${p.id},title:'${p.name}'})">💬 كلّم اللاعب</button></div>`}
-function trainerMine(){const x=S.tp;return `<div class="card"><div class="row">${av(x.name,1,1)}<div class="grow"><div class="name">${x.name}</div><div class="sub">${x.user}</div></div></div>
- <div class="sub" style="margin-top:10px">الاسم</div><input value="${x.name}" onchange="S.tp.name=this.value;save()">
- <div class="sub">المحافظة / المركز</div><select>${GOVS.map(g=>`<option ${g=="القاهرة"?"selected":""}>${g}</option>`).join("")}</select>
- <div class="sub">سعر الاشتراك (اختياري)</div><input type="number" value="${x.price}" onchange="S.tp.price=+this.value;save()">
- <div class="sub">نبذة تعريفية</div><textarea rows="3" onchange="S.tp.bio=this.value;save()">${x.bio}</textarea>
- <div class="sub">الشهادات (اسم الشهادة بس)</div>${x.certs.map((c,n)=>`<div class="row card" style="padding:8px;margin:4px 0"><div class="grow">🎓 ${c}</div><button class="btn ghost sm" onclick="delCert(${n})">حذف</button></div>`).join("")}
+ return `<div class="card"><div class="lbl" style="margin:0">لاعيبة بيدوروا على كابتن</div><select onchange="S.pg=this.value;save();render()"><option ${S.pg=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.pg?"selected":""}>${g}</option>`).join("")}</select></div>
+ ${L.map(p=>`<div class="card tap" onclick="open_({p:${p.id}})"><div class="row">${av(p.name,p.id)}<div class="grow"><div class="name">${p.name}</div><div class="row" style="gap:10px">${pinI(p.gov)}<span class="meta">${p.goal}</span></div></div><span class="tag gd">حتى ${p.max} ج</span></div></div>`).join("")}`}
+function playerDetail(p){return `<button class="back" onclick="open_(null)">${ic('back',18)}رجوع</button><div class="card hero" style="--c1:${SHIRT[p.id%6][0]};--c2:#10131a"><div class="cover"></div><div class="body">${av(p.name,p.id,'xl')}<div class="nm">${p.name}</div><div class="info">${pinI(p.gov)}</div>
+ <div style="margin-top:12px"><span class="tag ac">الهدف: ${p.goal}</span><span class="tag">المستوى: ${p.lvl}</span></div>
+ <div class="card" style="background:var(--s2);margin:14px 0 0;box-shadow:none"><div class="sub">أقصى مبلغ اشتراك</div><div class="price" style="color:var(--gold)">${p.max} <small>جنيه / شهر</small></div></div>
+ <button class="btn full" onclick="open_({chat:${p.id},title:'${p.name}'})">${ic('chat',19)} كلّم اللاعب</button></div></div>`}
+function trainerMine(){const x=S.tp;return `<div class="card"><div class="row">${av(x.name,1)}<div class="grow"><div class="name">${x.name}</div><div class="sub" style="direction:ltr;text-align:right">${x.user}</div></div></div>
+ <div class="lbl" style="margin-top:12px">الاسم</div><input value="${x.name}" onchange="S.tp.name=this.value;save()">
+ <div class="lbl">المحافظة / المركز</div><select>${GOVS.map(g=>`<option ${g=="القاهرة"?"selected":""}>${g}</option>`).join("")}</select>
+ <div class="lbl">سعر الاشتراك (اختياري)</div><input type="number" value="${x.price}" onchange="S.tp.price=+this.value;save()">
+ <div class="lbl">نبذة تعريفية</div><textarea rows="3" onchange="S.tp.bio=this.value;save()">${x.bio}</textarea>
+ <div class="lbl">الشهادات (اسم الشهادة بس)</div>${x.certs.map((c,n)=>`<div class="row" style="background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:5px 0"><span style="color:var(--gold)">${ic('cap',18)}</span><div class="grow">${c}</div><button class="btn ghost sm" onclick="delCert(${n})">حذف</button></div>`).join("")}
  <div class="row"><input id="nc" placeholder="اسم شهادة جديدة" style="margin:0"><button class="btn sm" onclick="addCert()">إضافة</button></div>
- <div class="sub">سنين الخبرة</div><input type="number" value="6">
+ <div class="lbl">سنين الخبرة</div><input type="number" value="6">
  <button class="btn full" onclick="toast('تم الحفظ (تجريبي)')">حفظ</button></div>
- <button class="btn ghost full" onclick="toast('رفع الصور في النسخة الحقيقية')">+ إضافة صورة تحول (قبل / بعد)</button>`}
-function render(){const p=S.role=="player";$("#rp").className=p?"on":"";$("#rt").className=p?"":"on";
- const tabs=p?[["home","🔍","بحث"],["chats","💬","الشات"],["wallet","👛","المحفظة"],["me","👤","حسابي"]]:[["home","👥","اللاعيبة"],["chats","💬","الشات"],["wallet","👛","محفظتي"],["me","👤","بروفايلي"]];
- $("#nav").innerHTML=tabs.map(t=>`<button class="${S.tab==t[0]?"on":""}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join("");
+ <button class="btn ghost full" onclick="toast('رفع الصور في النسخة الحقيقية')">${ic('plus',18)} إضافة صورة تحول (قبل / بعد)</button>`}
+function render(){$("#logo").innerHTML=ic("bolt",20);const p=S.role=="player";$("#rp").className=p?"on":"";$("#rt").className=p?"":"on";
+ const tabs=p?[["home","search","بحث"],["chats","chat","الشات"],["wallet","wallet","المحفظة"],["me","user","حسابي"]]:[["home","users","اللاعيبة"],["chats","chat","الشات"],["wallet","wallet","محفظتي"],["me","user","بروفايلي"]];
+ $("#nav").innerHTML=tabs.map(t=>`<button class="${S.tab==t[0]?"on":""}" onclick="go('${t[0]}')">${ic(t[1],23)}${t[2]}</button>`).join("");
  let h="",o=S.open;
  if(o&&o.chat){h=chatView(o.chat,o.title,+o.chat)}
  else if(o&&o.t){h=trainerProfile(T.find(x=>x.id==o.t))}
