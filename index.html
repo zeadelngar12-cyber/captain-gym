@@ -95,15 +95,28 @@ nav button.on:before{content:"";position:absolute;top:-8px;width:26px;height:3px
 .bar i b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ac));border-radius:4px}
 .rate-star{background:none;border:0;padding:2px;color:var(--s3)}
 .rate-star.on{color:var(--gold)}
+.gear{background:var(--s2);border:1px solid var(--line);color:var(--tx);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
+.gear:active{transform:rotate(60deg)}
+.hr{display:flex;align-items:center;gap:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:480px;background:var(--s1);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:10px var(--g3) 26px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .grab{width:42px;height:4px;border-radius:3px;background:var(--s3);margin:4px auto 14px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:16px;padding:14px;margin-top:10px;font:inherit;font-size:16px;font-weight:700;text-align:right}
+.mi i{width:38px;height:38px;border-radius:12px;background:rgba(255,122,26,.12);color:var(--ac2);display:flex;align-items:center;justify-content:center;flex:none}
+.mi.out i{background:rgba(230,57,70,.14);color:#ff6b77}
+.mi.out{color:#ff8c95}
 </style>
 </head>
 <body>
 <div id="app">
 <div class="demo">نسخة تجريبية: البيانات والدفع والشات شكلها بس</div>
 <header><h1><span class="lg" id="logo"></span>كابتن</h1>
-<div class="role"><button id="rp" onclick="setRole('player')">لاعب</button><button id="rt" onclick="setRole('trainer')">مدرب</button></div></header>
+<div class="hr"><div class="role"><button id="rp" onclick="setRole('player')">لاعب</button><button id="rt" onclick="setRole('trainer')">مدرب</button></div><button class="gear" id="gear" onclick="openMenu()" aria-label="الإعدادات"></button></div></header>
 <main id="main"></main>
 <nav id="nav"></nav>
+<div class="ov" id="ov" onclick="if(event.target==this)closeMenu()"><div class="sheet"><div class="grab"></div><div class="name" style="font-size:17px">الإعدادات</div><button class="mi" onclick="menuProfile()"><i id="mi1"></i>البروفايل</button><button class="mi out" onclick="logout()"><i id="mi2"></i>تسجيل الخروج</button></div></div>
 </div>
 <script>
 const GOVS=["القاهرة","الجيزة","الإسكندرية","دمياط","الفيوم","الدقهلية","الشرقية","المنوفية","أسيوط","الغربية"];
@@ -146,6 +159,7 @@ plus:'<path d="M12 5v14M5 12h14"/>',
 check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 bolt:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
 send:'<path d="m21 3-9.5 18-2.2-7.8L3 11z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
 function ic(n,sz,fill){sz=sz||20;return `<span class="ic"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${fill||'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg></span>`}
 function starSvg(f,sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="${f?'#ffc233':'#2b3142'}"/></svg>`}
@@ -240,6 +254,10 @@ function trainerMine(){const x=S.tp;return `<div class="card"><div class="row">$
  <div class="lbl">التحول حصل في كام شهر</div><input type="number" value="${S.ntm||''}" oninput="S.ntm=this.value;save()" placeholder="عدد الشهور">
  <div class="lbl">النوع (الصورة هتظهر لنفس النوع بس)</div><select onchange="S.ntg=this.value;save()"><option value="m" ${S.ntg!="f"?"selected":""}>ذكر</option><option value="f" ${S.ntg=="f"?"selected":""}>أنثى</option></select>
  <button class="btn full" onclick="addTr()">إضافة التحول</button></div>`}
+function openMenu(){$("#ov").classList.add("on")}
+function closeMenu(){$("#ov").classList.remove("on")}
+function menuProfile(){closeMenu();go("me")}
+function logout(){closeMenu();localStorage.removeItem("capS");history.replaceState(null,"",location.pathname);location.reload()}
 function resetReg(){S.reg=false;S.step=1;save();render()}
 function pickRole(r){S.sr=r;S.step=2;save();render()}
 function pickG(g){S.gender=g;save();render()}
@@ -250,7 +268,7 @@ function signupView(){const st=S.step||1;
  const hero=`<div style="text-align:center;padding:14px 0 6px"><div class="lg" style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--ac2),#e2530b);display:inline-flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 30px rgba(255,122,26,.35)">${ic('bolt',34)}</div><div style="font-size:26px;font-weight:800;margin-top:12px">أهلاً بيك في كابتن</div><div class="sub">سوق مدربين الجيم ولاعيبته</div></div>${dots}`;
  if(st==1)return hero+`<h2>إنت مين؟</h2>`+opt(S.sr=="player",`pickRole('player')`,ic('user',28),"لاعب","بدور على كابتن يدربني")+opt(S.sr=="trainer",`pickRole('trainer')`,ic('bolt',28),"مدرب","عايز أعرض شغلي وأوصل للاعيبة");
  return hero+`<button class="back" onclick="S.step=1;save();render()">${ic('back',18)}رجوع</button><h2>النوع</h2>`+opt(S.gender=="m",`pickG('m')`,ic('user',28),"ذكر","")+opt(S.gender=="f",`pickG('f')`,ic('user',28),"أنثى","")+`<button class="btn full" style="padding:14px;font-size:16px" onclick="finishReg()">ابدأ</button>`}
-function render(){$("#logo").innerHTML=ic("bolt",20);document.querySelector(".role").style.display=S.reg?"":"none";if(!S.reg){$("#rp").className="";$("#rt").className="";$("#nav").style.display="none";$("#main").innerHTML=signupView();return}
+function render(){$("#logo").innerHTML=ic("bolt",20);document.querySelector(".hr").style.display=S.reg?"":"none";$("#gear").innerHTML=ic("gear",20);$("#mi1").innerHTML=ic("user",20);$("#mi2").innerHTML=ic("back",20).replace("<svg","<svg style=\"transform:scaleX(-1)\"");if(!S.reg){$("#rp").className="";$("#rt").className="";$("#nav").style.display="none";$("#main").innerHTML=signupView();return}
  $("#nav").style.display="";$("#logo").innerHTML=ic("bolt",20);const p=S.role=="player";$("#rp").className=p?"on":"";$("#rt").className=p?"":"on";
  const tabs=p?[["home","search","بحث"],["chats","chat","الشات"],["wallet","wallet","المحفظة"],["me","user","حسابي"]]:[["home","users","اللاعيبة"],["chats","chat","الشات"],["wallet","wallet","محفظتي"],["me","user","بروفايلي"]];
  $("#nav").innerHTML=tabs.map(t=>`<button class="${S.tab==t[0]?"on":""}" onclick="go('${t[0]}')">${ic(t[1],23)}${t[2]}</button>`).join("");
@@ -265,6 +283,7 @@ function render(){$("#logo").innerHTML=ic("bolt",20);document.querySelector(".ro
  $("#main").innerHTML=h;if(o&&o.chat)scrollTo(0,99999)}
 try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('role')){S.role=h.get('role');S.reg=true;S.gender=h.get('g')||S.gender||'m';S.tab=h.get('tab')||'home';S.open=h.get('open')?JSON.parse(h.get('open')):null}else if(h.get('signup')){S.reg=false;S.step=+h.get('signup');S.sr=h.get('sr')||S.sr;if(h.get('sg'))S.gender=h.get('sg')}}catch(e){}
 render();
+if(location.hash.includes("menu=1"))openMenu();
 </script>
 </body>
 </html>
