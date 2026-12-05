@@ -75,16 +75,25 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;",
 function av(name){return `<div class="av">${esc((name||"?").trim().slice(0,1))}</div>`}
 function toast(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222a38;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:99;border:1px solid #2c3344";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-async function boot(){
-  const {data}=await sb.auth.getSession();
-  if(data.session){await loadMe();VIEW=ME?"home":"auth"}
-  render();
-  sb.auth.onAuthStateChange((ev,s)=>{if(!s){ME=null;VIEW="auth";render()}});
+/* auth over the REST endpoints with the publishable key (apikey header only) */
+const H={"apikey":SB_KEY,"Content-Type":"application/json"};
+async function authApi(path,body){
+  const r=await fetch(SB_URL+path,{method:"POST",headers:H,body:JSON.stringify(body)});
+  let j=null;try{j=await r.json()}catch(e){}
+  return {status:r.status,data:j};
 }
-async function loadMe(){
-  const {data:u}=await sb.auth.getUser();
-  if(!u||!u.user){ME=null;return}
-  const {data,error}=await sb.from("profiles").select("id,username,display_name,role,gender,city,country,about").eq("id",u.user.id).single();
+function saveSession(s){try{localStorage.setItem("cg_session",JSON.stringify(s))}catch(e){}}
+function getSession(){try{return JSON.parse(localStorage.getItem("cg_session")||"null")}catch(e){return null}}
+function clearSession(){try{localStorage.removeItem("cg_session")}catch(e){}}
+async function applySession(s){try{await sb.auth.setSession({access_token:s.access_token,refresh_token:s.refresh_token})}catch(e){}}
+
+async function boot(){
+  const s=getSession();
+  if(s&&s.access_token){await applySession(s);await loadMe(s.user.id);VIEW=ME?"home":"auth"}
+  render();
+}
+async function loadMe(uid){
+  const {data,error}=await sb.from("profiles").select("id,username,display_name,role,gender,city,country,about").eq("id",uid).single();
   if(error){console.error(error);ME=null;return}
   ME=data;
 }
@@ -133,10 +142,14 @@ async function doLogin(){
   const u=($("#lu").value||"").trim().toLowerCase(), p=$("#lp").value||"";
   if(!u||!p)return err("lerr","اكتب اسم المستخدم وكلمة السر");
   $("#lbtn").disabled=true;err("lerr","");
-  const {error}=await sb.auth.signInWithPassword({email:u+EMAIL_DOMAIN,password:p});
+  const r=await authApi("/auth/v1/token?grant_type=password",{email:u+EMAIL_DOMAIN,password:p});
   $("#lbtn").disabled=false;
-  if(error){err("lerr",error.message.includes("Invalid login")?"اسم المستخدم أو كلمة السر غلط":"مش قادر أدخل: "+error.message);return}
-  await loadMe();VIEW="home";render();
+  if(r.status!==200||!r.data||!r.data.access_token){
+    const m=String((r.data&&(r.data.msg||r.data.error_description||r.data.message))||"");
+    err("lerr",/invalid login|invalid_credentials/i.test(m)?"اسم المستخدم أو كلمة السر غلط":"مش قادر أدخل: "+(m||r.status));
+    return;
+  }
+  saveSession(r.data);await applySession(r.data);await loadMe(r.data.user.id);VIEW="home";render();
 }
 async function doSignup(){
   const name=($("#sn").value||"").trim(), u=($("#su").value||"").trim().toLowerCase(), p=$("#sp").value||"";
@@ -145,18 +158,16 @@ async function doSignup(){
   if(!/^[a-z0-9_]{3,20}$/.test(u))return err("serr","اسم المستخدم لازم 3-20 حرف إنجليزي صغير أو رقم أو _");
   if(p.length<6)return err("serr","كلمة السر 6 حروف على الأقل");
   $("#sbtn").disabled=true;err("serr","");
-  const {error}=await sb.auth.signUp({email:u+EMAIL_DOMAIN,password:p,options:{data:{username:u,display_name:name,role,gender,city,country,specialty}}});
+  const r=await authApi("/auth/v1/signup",{email:u+EMAIL_DOMAIN,password:p,data:{username:u,display_name:name,role,gender,city,country,specialty}});
   $("#sbtn").disabled=false;
-  if(error){
-    const m=String(error.message||"");
-    err("serr",/already|registered|exists/i.test(m)?"اسم المستخدم ده متاخد، جرّب غيره":"مش قادر أعمل الحساب: "+m);
+  if(r.status!==200||!r.data||!r.data.access_token){
+    const m=String((r.data&&(r.data.msg||r.data.error_description||r.data.message))||"");
+    err("serr",/already|registered|exists|duplicate/i.test(m)?"اسم المستخدم ده متاخد، جرّب غيره":"مش قادر أعمل الحساب: "+(m||r.status));
     return;
   }
-  const {data:s}=await sb.auth.getSession();
-  if(!s.session)return err("serr","الحساب اتعمل بس محتاج تسجيل دخول، جرّب تدخل.");
-  await loadMe();VIEW="home";render();
+  saveSession(r.data);await applySession(r.data);await loadMe(r.data.user.id);VIEW="home";render();
 }
-async function logout(){await sb.auth.signOut();ME=null;VIEW="auth";AUTH_TAB="login";render()}
+async function logout(){clearSession();try{await sb.auth.signOut()}catch(e){}ME=null;VIEW="auth";AUTH_TAB="login";render()}
 
 /* ---------- home ---------- */
 function homeView(){
