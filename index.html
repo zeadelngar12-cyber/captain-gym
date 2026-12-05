@@ -62,13 +62,13 @@ h2{font-size:16px;margin:16px 0 8px}
 const GOVS=["القاهرة","الجيزة","الإسكندرية","دمياط","الفيوم","الدقهلية","الشرقية","المنوفية","أسيوط","الغربية"];
 const COL=["#e4572e","#17bebb","#7b61ff","#f4a259","#3a86ff","#e63946","#2a9d8f","#9b5de5","#fb8500","#06a77d"];
 const T=[
-{id:1,name:"كابتن أحمد سمير",user:"@ahmed_fit",gov:"القاهرة",yrs:6,price:600,rate:4.8,rc:124,fol:3200,certs:"مدرب لياقة معتمد IFBB، كورس تغذية رياضية، إسعافات أولية",det:"برنامج تمرين 5 أيام أسبوعياً + نظام غذائي + متابعة يومية على الواتس",tr:[["محمود علي",4],["كريم حسن",6]]},
-{id:2,name:"كابتن مصطفى جمال",user:"@mostafa_gamal",gov:"الجيزة",yrs:4,price:450,rate:4.6,rc:81,fol:1850,certs:"دبلوم تدريب رياضي، كورس كمال أجسام",det:"3 حصص أسبوعياً في الجيم + جدول تغذية. متابعة أونلاين",tr:[["عمر خالد",3],["يوسف نبيل",5]]},
-{id:3,name:"كابتن هشام عادل",user:"@hesham_coach",gov:"القاهرة",yrs:9,price:900,rate:4.9,rc:210,fol:7400,certs:"بكالوريوس تربية رياضية، ACE، تأهيل إصابات",det:"تدريب خاص أونلاين وحضوري، تخسيس وتضخيم، تأهيل بعد الإصابات",tr:[["أمير سامي",8],["إبراهيم ماهر",5]]},
-{id:4,name:"كابتن علي رضا",user:"@ali_reda",gov:"الإسكندرية",yrs:3,price:350,rate:4.3,rc:37,fol:640,certs:"كورس مدرب لياقة من الاتحاد المصري",det:"برنامج شهري للمبتدئين، متابعة أسبوعية",tr:[["حسام وائل",4]]},
-{id:5,name:"كابتن طارق فتحي",user:"@tarek_fathy",gov:"دمياط",yrs:5,price:null,rate:4.5,rc:52,fol:910,certs:"مدرب كمال أجسام، كورس تغذية",det:"السعر بيتحدد بعد الكلام في الشات حسب هدفك",tr:[["أحمد نادر",6],["مازن عصام",3]]},
-{id:6,name:"كابتن ياسر منصور",user:"@yasser_m",gov:"الفيوم",yrs:7,price:300,rate:4.7,rc:66,fol:1300,certs:"مدرب لياقة معتمد، خبرة 7 سنين في الجيم",det:"3 أيام في الأسبوع، تمارين بالأوزان الحرة",tr:[["بلال سيد",5]]},
-{id:7,name:"كابتن شريف عبدالله",user:"@sherif_ab",gov:"الجيزة",yrs:8,price:700,rate:4.8,rc:143,fol:4100,certs:"CrossFit L1، كورس تغذية علاجية",det:"كروس فيت + تخسيس، مجموعات صغيرة وخاص",tr:[["ماجد فؤاد",7],["رامي صلاح",4]]}
+{id:1,bio:"مدرب لياقة بدنية من القاهرة. بساعد الناس يوصلوا لهدفهم بنظام تمرين وأكل مناسب لكل واحد.",name:"كابتن أحمد سمير",user:"@ahmed_fit",gov:"القاهرة",yrs:6,price:600,rate:4.8,rc:124,fol:3200,certs:["مدرب لياقة معتمد IFBB","كورس تغذية رياضية","إسعافات أولية"],det:"برنامج تمرين 5 أيام أسبوعياً + نظام غذائي + متابعة يومية على الواتس",tr:[["محمود علي",4],["كريم حسن",6]]},
+{id:2,bio:"مدرب في الجيزة، تخصصي تضخيم عضلات وبرامج للمبتدئين.",name:"كابتن مصطفى جمال",user:"@mostafa_gamal",gov:"الجيزة",yrs:4,price:450,rate:4.6,rc:81,fol:1850,certs:["دبلوم تدريب رياضي","كورس كمال أجسام"],det:"3 حصص أسبوعياً في الجيم + جدول تغذية. متابعة أونلاين",tr:[["عمر خالد",3],["يوسف نبيل",5]]},
+{id:3,bio:"خبرة 9 سنين في التخسيس والتضخيم وتأهيل الإصابات.",name:"كابتن هشام عادل",user:"@hesham_coach",gov:"القاهرة",yrs:9,price:900,rate:4.9,rc:210,fol:7400,certs:["بكالوريوس تربية رياضية","ACE","تأهيل إصابات"],det:"تدريب خاص أونلاين وحضوري، تخسيس وتضخيم، تأهيل بعد الإصابات",tr:[["أمير سامي",8],["إبراهيم ماهر",5]]},
+{id:4,bio:"مدرب شاب في إسكندرية، بحب أشتغل مع المبتدئين.",name:"كابتن علي رضا",user:"@ali_reda",gov:"الإسكندرية",yrs:3,price:350,rate:4.3,rc:37,fol:640,certs:["كورس مدرب لياقة من الاتحاد المصري"],det:"برنامج شهري للمبتدئين، متابعة أسبوعية",tr:[["حسام وائل",4]]},
+{id:5,bio:"مدرب كمال أجسام في دمياط، بتابع كل لاعب بنفسي.",name:"كابتن طارق فتحي",user:"@tarek_fathy",gov:"دمياط",yrs:5,price:null,rate:4.5,rc:52,fol:910,certs:["مدرب كمال أجسام","كورس تغذية"],det:"السعر بيتحدد بعد الكلام في الشات حسب هدفك",tr:[["أحمد نادر",6],["مازن عصام",3]]},
+{id:6,bio:"7 سنين في الجيم بالأوزان الحرة وبرامج الفيوم.",name:"كابتن ياسر منصور",user:"@yasser_m",gov:"الفيوم",yrs:7,price:300,rate:4.7,rc:66,fol:1300,certs:["مدرب لياقة معتمد","خبرة 7 سنين في الجيم"],det:"3 أيام في الأسبوع، تمارين بالأوزان الحرة",tr:[["بلال سيد",5]]},
+{id:7,bio:"مدرب كروس فيت وتخسيس، شغال مجموعات صغيرة وخاص.",name:"كابتن شريف عبدالله",user:"@sherif_ab",gov:"الجيزة",yrs:8,price:700,rate:4.8,rc:143,fol:4100,certs:["CrossFit L1","كورس تغذية علاجية"],det:"كروس فيت + تخسيس، مجموعات صغيرة وخاص",tr:[["ماجد فؤاد",7],["رامي صلاح",4]]}
 ];
 const P=[
 {id:101,name:"زياد محمد",gov:"القاهرة",max:500,goal:"تضخيم عضلات",lvl:"مبتدئ"},
@@ -77,7 +77,10 @@ const P=[
 {id:104,name:"مازن أشرف",gov:"القاهرة",max:800,goal:"تجهيز بطولة",lvl:"متقدم"},
 {id:105,name:"يوسف رمضان",gov:"الفيوم",max:300,goal:"تضخيم عضلات",lvl:"متوسط"}
 ];
-let S=JSON.parse(localStorage.getItem("capS")||"null")||{role:"player",tab:"home",gov:"الجيزة",follow:[],sub:[],wallP:250,wallT:1840,me:{name:"زياد محمد",gov:"القاهرة",max:500},chat:{1:[["them","أهلاً بيك! قولي هدفك إيه؟"]]},tp:{name:"كابتن أحمد سمير",user:"@ahmed_fit",price:600},open:null,q:"",pg:"الكل"};
+let S=JSON.parse(localStorage.getItem("capS")||"null")||{role:"player",tab:"home",gov:"الجيزة",follow:[],sub:[],wallP:250,wallT:1840,me:{name:"زياد محمد",gov:"القاهرة",max:500},chat:{1:[["them","أهلاً بيك! قولي هدفك إيه؟"]]},tp:{name:"كابتن أحمد سمير",user:"@ahmed_fit",price:600,certs:["مدرب لياقة معتمد IFBB","كورس تغذية رياضية"],bio:"مدرب لياقة بدنية من القاهرة. بساعد الناس يوصلوا لهدفهم."},open:null,q:"",pg:"الكل"};
+if(!S.tp.certs)S.tp.certs=["مدرب لياقة معتمد IFBB"];if(S.tp.bio===undefined)S.tp.bio="";
+function addCert(){const i=$("#nc");if(!i.value.trim())return;S.tp.certs.push(i.value.trim());save();render()}
+function delCert(n){S.tp.certs.splice(n,1);save();render()}
 const save=()=>localStorage.setItem("capS",JSON.stringify(S));
 const $=s=>document.querySelector(s);
 const col=id=>COL[id%COL.length];
@@ -106,7 +109,8 @@ function trainerProfile(t){const f=S.follow.includes(t.id),s=S.sub.includes(t.id
  <div class="card"><div class="row">${av(t.name,t.id,1)}<div class="grow"><div class="name">${t.name}</div><div class="sub">${t.user}</div><div>${stars(t.rate)} <span class="sub">(${t.rc} تقييم)</span></div><div class="sub">📍 ${t.gov} · ${t.fol+(f?1:0)} متابع</div></div></div>
  <div class="row" style="margin-top:12px"><button class="btn grow ${s?'on':''}" onclick="subscribe(${t.id})">${s?"✓ مشترك":"اشتراك"}</button><button class="btn ghost grow" onclick="follow(${t.id})">${f?"✓ متابَع":"+ متابعة"}</button><button class="btn ghost" onclick="open_({chat:${t.id},title:'${t.name}'})">💬 شات</button></div></div>
  <div class="card"><h2 style="margin-top:0">تفاصيل الاشتراك</h2><div class="name" style="color:#ff7a1a">${t.price==null?"السعر بيتحدد في الشات":t.price+" جنيه / شهر"}</div><div class="sub" style="font-size:14px;margin-top:6px">${t.det}</div></div>
- <div class="card"><h2 style="margin-top:0">الخبرة والشهادات</h2><span class="tag">${t.yrs} سنين خبرة</span><div class="sub" style="font-size:14px;margin-top:6px">${t.certs}</div></div>
+ <div class="card"><h2 style="margin-top:0">نبذة تعريفية</h2><span class="tag">${t.yrs} سنين خبرة</span><div class="sub" style="font-size:14px;margin-top:6px">${t.bio}</div></div>
+ <div class="card"><h2 style="margin-top:0">الشهادات</h2>${t.certs.map(c=>`<div class="row" style="padding:6px 0"><span>🎓</span><div>${c}</div></div>`).join("")}</div>
  <h2>صور التحولات</h2>${t.tr.map(x=>`<div class="card"><div class="ba"><div class="ph" style="background:linear-gradient(160deg,#555,#2a2a2a)">قبل</div><div class="ph" style="background:linear-gradient(160deg,${col(t.id)},#222)">بعد</div></div><div class="row" style="margin-top:8px"><div class="grow name">${x[0]}</div><span class="tag">خلال ${x[1]} شهور</span></div></div>`).join("")}`}
 function playerHome(){const L=T.filter(t=>(S.gov=="الكل"||t.gov==S.gov)&&(S.q==""||t.name.includes(S.q)||t.user.includes(S.q)));
  return `<div class="card"><div class="sub">دور على كابتن في محافظتك</div><select onchange="S.gov=this.value;save();render()"><option ${S.gov=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.gov?"selected":""}>${g}</option>`).join("")}</select>
@@ -131,7 +135,9 @@ function trainerMine(){const x=S.tp;return `<div class="card"><div class="row">$
  <div class="sub" style="margin-top:10px">الاسم</div><input value="${x.name}" onchange="S.tp.name=this.value;save()">
  <div class="sub">المحافظة / المركز</div><select>${GOVS.map(g=>`<option ${g=="القاهرة"?"selected":""}>${g}</option>`).join("")}</select>
  <div class="sub">سعر الاشتراك (اختياري)</div><input type="number" value="${x.price}" onchange="S.tp.price=+this.value;save()">
- <div class="sub">الشهادات والخبرة</div><textarea rows="3">مدرب لياقة معتمد IFBB، كورس تغذية رياضية</textarea>
+ <div class="sub">نبذة تعريفية</div><textarea rows="3" onchange="S.tp.bio=this.value;save()">${x.bio}</textarea>
+ <div class="sub">الشهادات (اسم الشهادة بس)</div>${x.certs.map((c,n)=>`<div class="row card" style="padding:8px;margin:4px 0"><div class="grow">🎓 ${c}</div><button class="btn ghost sm" onclick="delCert(${n})">حذف</button></div>`).join("")}
+ <div class="row"><input id="nc" placeholder="اسم شهادة جديدة" style="margin:0"><button class="btn sm" onclick="addCert()">إضافة</button></div>
  <div class="sub">سنين الخبرة</div><input type="number" value="6">
  <button class="btn full" onclick="toast('تم الحفظ (تجريبي)')">حفظ</button></div>
  <button class="btn ghost full" onclick="toast('رفع الصور في النسخة الحقيقية')">+ إضافة صورة تحول (قبل / بعد)</button>`}
