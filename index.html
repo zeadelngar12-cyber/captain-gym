@@ -128,7 +128,7 @@ nav button.on:before{content:"";position:absolute;top:-8px;width:26px;height:3px
 <div class="hr"><button class="gear" id="gear" onclick="openMenu()" aria-label="الإعدادات"></button></div></header>
 <main id="main"></main>
 <nav id="nav"></nav>
-<div class="ov" id="ov" onclick="if(event.target==this)closeMenu()"><div class="sheet"><div class="grab"></div><div class="name" style="font-size:17px">الإعدادات</div><div class="lrow"><span>اللغة</span><div><button id="lar" onclick="setLang('ar')">العربية</button><button id="len" onclick="setLang('en')">English</button></div></div><button class="mi" id="mp" onclick="menuProfile()"><i id="mi1"></i>البروفايل</button><button class="mi" id="mr" onclick="menuRole()"><i id="mi3"></i>تغيير الدور (لاعب / مدرب)</button><button class="mi out" id="mo" onclick="logout()"><i id="mi2"></i>تسجيل الخروج</button></div></div>
+<div class="ov" id="ov" onclick="if(event.target==this)closeMenu()"><div class="sheet"><div class="grab"></div><div class="name" style="font-size:17px">الإعدادات</div><div class="lrow"><span>اللغة</span><div><button id="lar" onclick="setLang('ar')">العربية</button><button id="len" onclick="setLang('en')">English</button></div></div><button class="mi" id="mp" onclick="menuProfile()"><i id="mi1"></i>البروفايل</button><button class="mi out" id="mo" onclick="logout()"><i id="mi2"></i>تسجيل الخروج</button></div></div>
 </div>
 <script>
 const REG={"مصر":["القاهرة","الجيزة","الإسكندرية","دمياط","الفيوم","الدقهلية","الشرقية","المنوفية","أسيوط","الغربية"],"السعودية":["الرياض","جدة","الدمام"],"الإمارات":["دبي","أبوظبي"]};
@@ -285,7 +285,6 @@ function openMenu(){$("#ov").classList.add("on")}
 function closeMenu(){$("#ov").classList.remove("on")}
 function menuProfile(){closeMenu();go("me")}
 function logout(){closeMenu();localStorage.removeItem("capS");history.replaceState(null,"",location.pathname);location.reload()}
-function menuRole(){closeMenu();resetReg()}
 function resetReg(){S.reg=false;S.step=1;save();render()}
 function pickRole(r){S.sr=r;S.step=2;save();render()}
 function pickG(g){S.gender=g;save();render()}
@@ -296,7 +295,7 @@ function signupView(){const st=S.step||1;
  const hero=`<div style="text-align:center;padding:14px 0 6px"><div class="lg" style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--ac2),#e2530b);display:inline-flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 30px rgba(255,122,26,.35)">${ic('bolt',34)}</div><div style="font-size:26px;font-weight:800;margin-top:12px">أهلاً بيك في كابتن</div><div class="sub">سوق مدربين الجيم ولاعيبته</div></div>${dots}`;
  if(st==1)return hero+`<h2>إنت مين؟</h2>`+opt(S.sr=="player",`pickRole('player')`,ic('user',28),"لاعب","بدور على كابتن يدربني")+opt(S.sr=="trainer",`pickRole('trainer')`,ic('bolt',28),"مدرب","عايز أعرض شغلي وأوصل للاعيبة");
  return hero+`<button class="back" onclick="S.step=1;save();render()">${ic('back',18)}رجوع</button><h2>النوع</h2>`+opt(S.gender=="m",`pickG('m')`,ic('user',28),"ذكر","")+opt(S.gender=="f",`pickG('f')`,ic('user',28),"أنثى","")+`<button class="btn full" style="padding:14px;font-size:16px" onclick="finishReg()">ابدأ</button>`}
-function render(){$("#logo").innerHTML=ic("bolt",20);["mp","mr","mo"].forEach(i=>$("#"+i).style.display=S.reg?"":"none");$("#gear").innerHTML=ic("gear",20);$("#mi1").innerHTML=ic("user",20);$("#mi3").innerHTML=ic("users",20);$("#mi2").innerHTML=ic("back",20).replace("<svg","<svg style=\"transform:scaleX(-1)\"");if(!S.reg){$("#nav").style.display="none";$("#main").innerHTML=signupView();return}
+function render(){$("#logo").innerHTML=ic("bolt",20);["mp","mo"].forEach(i=>$("#"+i).style.display=S.reg?"":"none");$("#gear").innerHTML=ic("gear",20);$("#mi1").innerHTML=ic("user",20);$("#mi2").innerHTML=ic("back",20).replace("<svg","<svg style=\"transform:scaleX(-1)\"");if(!S.reg){$("#nav").style.display="none";$("#main").innerHTML=signupView();return}
  $("#nav").style.display="";$("#logo").innerHTML=ic("bolt",20);const p=S.role=="player";
  const tabs=p?[["home","search","بحث"],["chats","chat","الشات"],["wallet","wallet","المحفظة"]]:[["home","users","اللاعيبة"],["chats","chat","الشات"],["wallet","wallet","محفظتي"]];
  $("#nav").innerHTML=tabs.map(t=>`<button class="${S.tab==t[0]?"on":""}" onclick="go('${t[0]}')">${t[0]=="chats"&&!p&&Object.values(S.unread).reduce((a,b)=>a+b,0)?`<span style="position:absolute;top:0;inset-inline-end:6px;background:var(--ac);color:#fff;border-radius:10px;min-width:17px;height:17px;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center">${Object.values(S.unread).reduce((a,b)=>a+b,0)}</span>`:""}${ic(t[1],23)}${t[2]}</button>`).join("");
