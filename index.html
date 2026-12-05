@@ -39,11 +39,22 @@ main{padding:var(--g3)}
 .btn.on{background:rgba(47,191,113,.15);color:var(--ok);box-shadow:none;border:1px solid rgba(47,191,113,.4)}
 .btn.sm{padding:6px 12px;font-size:13px;border-radius:11px}
 .btn.full{width:100%;margin-top:var(--g2)}
-.tag{display:inline-flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:12.5px;margin:2px 0 2px 5px;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:12.5px;margin:2px 0;margin-inline-end:5px;font-weight:600}
 .tag.ac{color:var(--ac2);border-color:rgba(255,122,26,.35);background:rgba(255,122,26,.08)}
 .tag.gd{color:var(--gold);border-color:rgba(255,194,51,.3);background:rgba(255,194,51,.07)}
 .stars{display:inline-flex;gap:1px;vertical-align:middle}
 select,input,textarea{width:100%;background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:13px;padding:11px 13px;font:inherit;margin:6px 0;outline:none}
+.lng{background:var(--s2);border:1px solid var(--line);color:var(--ac2);font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px}
+[dir=ltr] .back .ic svg{transform:scaleX(-1)}
+[dir=ltr] #mi2 svg{transform:none!important}
+[dir=ltr] [style*="direction:ltr"]{text-align:left!important}
+.sp{padding:2px 0 6px}
+.sp .sb{position:relative}.sp .sb input{margin:0;height:42px;box-sizing:border-box;padding:0 14px;padding-inline-start:44px;border-radius:999px;background:var(--s1);font-size:14.5px}
+.sp .sb>span{position:absolute;inset-inline-start:14px;top:12px;color:var(--mu)}
+.fg{display:flex;gap:8px;margin-top:10px}
+.fc{position:relative;flex:1;display:flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:0 12px;color:var(--mu)}
+.fc.on{border-color:var(--ac);color:var(--ac2)}
+.fc select{border:0;background:transparent;padding:8px 0;margin:0;font-weight:600;font-size:14px;-webkit-appearance:none;appearance:none;border-radius:0;color:var(--tx);min-width:0}
 select:focus,input:focus,textarea:focus{border-color:var(--ac)}
 .lbl{color:var(--mu);font-size:12.5px;font-weight:600;margin-top:6px}
 h2{font-size:17px;margin:var(--g4) 0 var(--g2);font-weight:800;display:flex;align-items:center;gap:8px}
@@ -103,7 +114,7 @@ nav button.on:before{content:"";position:absolute;top:-8px;width:26px;height:3px
 .sheet{width:100%;max-width:480px;background:var(--s1);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:10px var(--g3) 26px;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet .grab{width:42px;height:4px;border-radius:3px;background:var(--s3);margin:4px auto 14px}
-.mi{display:flex;align-items:center;gap:14px;width:100%;background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:16px;padding:14px;margin-top:10px;font:inherit;font-size:16px;font-weight:700;text-align:right}
+.mi{display:flex;align-items:center;gap:14px;width:100%;background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:16px;padding:14px;margin-top:10px;font:inherit;font-size:16px;font-weight:700;text-align:start}
 .mi i{width:38px;height:38px;border-radius:12px;background:rgba(255,122,26,.12);color:var(--ac2);display:flex;align-items:center;justify-content:center;flex:none}
 .mi.out i{background:rgba(230,57,70,.14);color:#ff6b77}
 .mi.out{color:#ff8c95}
@@ -113,6 +124,7 @@ nav button.on:before{content:"";position:absolute;top:-8px;width:26px;height:3px
 <div id="app">
 <div class="demo">نسخة تجريبية: البيانات والدفع والشات شكلها بس</div>
 <header><h1><span class="lg" id="logo"></span>كابتن</h1>
+<button class="lng" id="lng" onclick="toggleLang()">EN</button>
 <div class="hr"><div class="role"><button id="rp" onclick="setRole('player')">لاعب</button><button id="rt" onclick="setRole('trainer')">مدرب</button></div><button class="gear" id="gear" onclick="openMenu()" aria-label="الإعدادات"></button></div></header>
 <main id="main"></main>
 <nav id="nav"></nav>
@@ -152,6 +164,7 @@ if(!S.unread)S.unread={102:2,101:1,106:1,104:1};
 const save=()=>localStorage.setItem("capS",JSON.stringify(S));
 const $=s=>document.querySelector(s);
 const IC={
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
 search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
 wallet:'<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.2"/>',
@@ -229,9 +242,10 @@ function trainerProfile(t){const TR=allTr(t);const f=S.follow.includes(t.id),s=S
  <div class="card"><h3>${ic('user',18)}نبذة تعريفية</h3><span class="tag ac">${t.yrs} سنين خبرة</span><div style="font-size:14.5px;margin-top:8px;color:#d7dae3">${t.bio}</div></div>
  <div class="card"><h3>${ic('cap',18)}الشهادات</h3>${t.certs.map(c=>`<div class="cert"><i>${ic('cap',17)}</i><div>${c}</div></div>`).join("")}</div>
  <h2>صور التحولات <span class="tag ac" style="margin:0 6px">${S.gender=="f"?"للإناث":"للذكور"}</span></h2>${TR.length?TR.map(x=>`<div class="card"><div class="ba"><div class="ph" style="background:linear-gradient(160deg,#4b5063,#1c2030)"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="38" r="15" fill="#fff"/><path d="M14 110c0-30 14-40 36-40s36 10 36 40z" fill="#fff"/></svg><span>قبل</span></div><div class="ph" style="background:linear-gradient(160deg,${col(t.id)},#161a24)"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="34" r="14" fill="#fff"/><path d="M6 110c2-34 18-44 44-44s42 10 44 44z" fill="#fff"/></svg><span>بعد</span></div></div><div class="row" style="margin-top:10px"><div class="grow name" style="font-size:15px">${x[0]}</div><span class="tag ac">خلال ${x[1]} شهور</span></div></div>`).join(""):`<div class="card sub" style="text-align:center">مفيش صور تحولات ${S.gender=="f"?"للإناث":"للذكور"} عند الكابتن ده لسه</div>`}${reviewsBlock(t)}`}
-function playerHome(){const C=S.c||"مصر",G=(S.gov&&(C=="الكل"||(REG[C]||[]).includes(S.gov)))?S.gov:"الكل";const L=T.filter(t=>(C=="الكل"||t.c==C)&&(G=="الكل"||t.gov==G)&&(S.q==""||t.name.includes(S.q)||t.user.includes(S.q)));const regs=C=="الكل"?COUNTRIES.flatMap(k=>REG[k]):REG[C];
- return `<div class="card"><div class="lbl" style="margin:0">دور على كابتن</div><div class="lbl">الدولة</div><select onchange="S.c=this.value;S.gov='الكل';save();render()"><option ${C=="الكل"?"selected":""}>الكل</option>${COUNTRIES.map(g=>`<option ${g==C?"selected":""}>${g}</option>`).join("")}</select><div class="lbl">المحافظة / المدينة</div><select onchange="S.gov=this.value;save();render()"><option ${G=="الكل"?"selected":""}>الكل</option>${regs.map(g=>`<option ${g==G?"selected":""}>${g}</option>`).join("")}</select>
- <div style="position:relative"><input placeholder="ابحث بالاسم" style="padding-inline-start:40px" value="${S.q}" oninput="S.q=this.value;save();clearTimeout(window.tm);window.tm=setTimeout(()=>{render();const e=$('#main input');e.focus();e.setSelectionRange(99,99)},300)"><span style="position:absolute;inset-inline-start:12px;top:16px;color:var(--mu)">${ic('search',19)}</span></div></div>
+function playerHome(){const C=S.c||"مصر",G=(S.gov&&(C=="الكل"||(REG[C]||[]).includes(S.gov)))?S.gov:"الكل";const L=T.filter(t=>(C=="الكل"||t.c==C)&&(G=="الكل"||t.gov==G)&&(S.q==""||t.name.includes(S.q)||trS(t.name).toLowerCase().includes(S.q.toLowerCase())||t.user.includes(S.q)));const regs=C=="الكل"?COUNTRIES.flatMap(k=>REG[k]):REG[C];
+ return `<div class="sp"><div class="sb"><input placeholder="ابحث بالاسم" value="${S.q}" oninput="S.q=this.value;save();clearTimeout(window.tm);window.tm=setTimeout(()=>{render();const e=$('#main input');e.focus();e.setSelectionRange(99,99)},300)"><span>${ic('search',18)}</span></div>
+ <div class="fg"><div class="fc ${C!="الكل"?"on":""}">${ic('globe',15)}<select onchange="S.c=this.value;S.gov='الكل';save();render()"><option value="الكل" ${C=="الكل"?"selected":""}>كل الدول</option>${COUNTRIES.map(g=>`<option ${g==C?"selected":""}>${g}</option>`).join("")}</select></div>
+ <div class="fc ${G!="الكل"?"on":""}">${ic('pin',15)}<select onchange="S.gov=this.value;save();render()"><option value="الكل" ${G=="الكل"?"selected":""}>كل المدن</option>${regs.map(g=>`<option ${g==G?"selected":""}>${g}</option>`).join("")}</select></div></div></div>
  <div class="sub" style="margin:var(--g2) 2px">${L.length} كابتن في ${G!="الكل"?G:C!="الكل"?C:"كل الدول"}</div>${L.map(trainerCard).join("")||'<div class="card sub">مفيش كباتن هنا لسه</div>'}`}
 function walletView(bal,priv){return `<div class="wallet"><div style="font-weight:600">رصيد المحفظة</div><b>${bal} ج</b>${priv?`<div class="lock">${ic('lock',14)} ظاهر ليك انت بس</div>`:""}</div>
  <h2>${priv?"أرباحك":"شحن الرصيد"}</h2>${priv?'<div class="card sub">الأرباح بتتضاف من اشتراكات اللاعيبة.</div>':'<div class="row"><button class="btn grow" onclick="topup(100)">+100</button><button class="btn grow" onclick="topup(250)">+250</button><button class="btn grow" onclick="topup(500)">+500</button></div><div class="sub" style="margin-top:8px">الشحن تجريبي، مفيش فلوس حقيقية.</div>'}`}
@@ -295,7 +309,64 @@ function render(){$("#logo").innerHTML=ic("bolt",20);document.querySelector(".hr
  else h=p?playerProfile():trainerMine();
  $("#main").innerHTML=h;if(o&&o.chat)scrollTo(0,99999)}
 try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('role')){S.role=h.get('role');S.reg=true;S.gender=h.get('g')||S.gender||'m';S.tab=h.get('tab')||'home';if(h.get('c'))S.c=h.get('c');S.open=h.get('open')?JSON.parse(h.get('open')):null}else if(h.get('signup')){S.reg=false;S.step=+h.get('signup');S.sr=h.get('sr')||S.sr;if(h.get('sg'))S.gender=h.get('sg')}}catch(e){}
-render();
+let LANG=new URLSearchParams(location.hash.slice(1)).get("lang")||localStorage.getItem("capL")||"ar";
+const EN={"مصر":"Egypt","القاهرة":"Cairo","الجيزة":"Giza","الإسكندرية":"Alexandria","دمياط":"Damietta","الفيوم":"Fayoum","الدقهلية":"Dakahlia","الشرقية":"Sharqia","المنوفية":"Menoufia","أسيوط":"Assiut","الغربية":"Gharbia","السعودية":"Saudi Arabia","الرياض":"Riyadh","جدة":"Jeddah","الدمام":"Dammam","الإمارات":"UAE","دبي":"Dubai","أبوظبي":"Abu Dhabi",
+"مدرب لياقة بدنية من القاهرة. بساعد الناس يوصلوا لهدفهم بنظام تمرين وأكل مناسب لكل واحد.":"Fitness coach from Cairo. I help people reach their goal with a training and nutrition plan that fits each person.",
+"كابتن أحمد سمير":"Coach Ahmed Samir","مدرب لياقة معتمد IFBB":"IFBB certified fitness coach","كورس تغذية رياضية":"Sports nutrition course","إسعافات أولية":"First aid","برنامج تمرين 5 أيام أسبوعياً + نظام غذائي + متابعة يومية على الواتس":"5-day weekly training plan + diet + daily WhatsApp follow-up",
+"ندى سامي":"Nada Sami","محمود علي":"Mahmoud Ali","كريم حسن":"Karim Hassan",
+"مدرب في الجيزة، تخصصي تضخيم عضلات وبرامج للمبتدئين.":"Coach in Giza, specialized in muscle building and beginner programs.","كابتن مصطفى جمال":"Coach Mostafa Gamal","دبلوم تدريب رياضي":"Sports training diploma","كورس كمال أجسام":"Bodybuilding course","3 حصص أسبوعياً في الجيم + جدول تغذية. متابعة أونلاين":"3 gym sessions a week + nutrition table. Online follow-up",
+"هبة محمود":"Heba Mahmoud","عمر خالد":"Omar Khaled","يوسف نبيل":"Youssef Nabil",
+"خبرة 9 سنين في التخسيس والتضخيم وتأهيل الإصابات.":"9 years of experience in weight loss, muscle gain and injury rehab.","كابتن هشام عادل":"Coach Hesham Adel","بكالوريوس تربية رياضية":"BSc in Physical Education","تأهيل إصابات":"Injury rehab","تدريب خاص أونلاين وحضوري، تخسيس وتضخيم، تأهيل بعد الإصابات":"Private coaching online and in person: weight loss, muscle gain, injury rehab",
+"منى طارق":"Mona Tarek","أمير سامي":"Amir Sami","إبراهيم ماهر":"Ibrahim Maher",
+"مدرب شاب في إسكندرية، بحب أشتغل مع المبتدئين.":"Young coach in Alexandria. I love working with beginners.","كابتن علي رضا":"Coach Ali Reda","كورس مدرب لياقة من الاتحاد المصري":"Fitness coach course from the Egyptian federation","برنامج شهري للمبتدئين، متابعة أسبوعية":"Monthly beginner program, weekly follow-up","حسام وائل":"Hossam Wael",
+"مدرب كمال أجسام في دمياط، بتابع كل لاعب بنفسي.":"Bodybuilding coach in Damietta. I follow every player myself.","كابتن طارق فتحي":"Coach Tarek Fathy","مدرب كمال أجسام":"Bodybuilding coach","كورس تغذية":"Nutrition course","السعر بيتحدد بعد الكلام في الشات حسب هدفك":"Price is set after chatting, based on your goal","أحمد نادر":"Ahmed Nader","مازن عصام":"Mazen Essam",
+"7 سنين في الجيم بالأوزان الحرة وبرامج الفيوم.":"7 years in the gym with free weights and Fayoum programs.","كابتن ياسر منصور":"Coach Yasser Mansour","مدرب لياقة معتمد":"Certified fitness coach","خبرة 7 سنين في الجيم":"7 years of gym experience","3 أيام في الأسبوع، تمارين بالأوزان الحرة":"3 days a week, free-weight training","بلال سيد":"Bilal Sayed",
+"مدرب كروس فيت وتخسيس، شغال مجموعات صغيرة وخاص.":"CrossFit and weight loss coach. Small groups and private.","كابتن شريف عبدالله":"Coach Sherif Abdallah","كورس تغذية علاجية":"Clinical nutrition course","كروس فيت + تخسيس، مجموعات صغيرة وخاص":"CrossFit + weight loss, small groups and private","آية حسام":"Aya Hossam","ماجد فؤاد":"Maged Fouad","رامي صلاح":"Rami Salah",
+"مدرب لياقة وتضخيم في الرياض، برامج أونلاين وحضوري.":"Fitness and muscle-building coach in Riyadh. Online and in-person programs.","كابتن فهد العتيبي":"Coach Fahad Al-Otaibi","مدرب لياقة معتمد ACE":"ACE certified fitness coach","تضخيم + لياقة":"Muscle gain + fitness","سلطان ك":"Sultan K",
+"مدرب تخسيس ولياقة في دبي، متابعة يومية على الواتس.":"Weight loss and fitness coach in Dubai. Daily WhatsApp follow-up.","كابتن عمر خليل":"Coach Omar Khalil","تخسيس ولياقة":"Weight loss + fitness","ماجد ر":"Maged R",
+"زياد محمد":"Ziyad Mohamed","تضخيم عضلات":"Muscle gain","مبتدئ":"Beginner","عمرو حسين":"Amr Hussein","تخسيس 15 كيلو":"Lose 15 kg","متوسط":"Intermediate","كريم طارق":"Karim Tarek","لياقة عامة":"General fitness","مازن أشرف":"Mazen Ashraf","تجهيز بطولة":"Competition prep","متقدم":"Advanced","سلمى أحمد":"Salma Ahmed","تخسيس وشد الجسم":"Weight loss and toning","يوسف رمضان":"Youssef Ramadan",
+"أهلاً بيك! قولي هدفك إيه؟":"Welcome! Tell me, what's your goal?","مدرب لياقة بدنية من القاهرة. بساعد الناس يوصلوا لهدفهم.":"Fitness coach from Cairo. I help people reach their goal.","الكل":"All",
+"السلام عليكم كابتن، عايز أخس 15 كيلو، ممكن برنامج؟":"Hello coach, I want to lose 15 kg. Can you build me a program?","ميزانيتي حوالي 400 جنيه في الشهر":"My budget is around 400 EGP a month","أهلاً كابتن، أنا مبتدئ وعايز أضخم، إيه الأنسب ليا؟":"Hi coach, I'm a beginner and want to build muscle. What suits me best?","مساء الخير، عندك مجموعات للبنات؟":"Good evening, do you have groups for women?","كابتن، عايز أجهز لبطولة بعد 4 شهور":"Coach, I want to prepare for a competition in 4 months","أهلاً بيك، ابعتلي وزنك وطولك":"Welcome, send me your weight and height","تمام، 85 كيلو وطولي 178":"OK, 85 kg and I'm 178 cm",
+"كلم الكابتن في الشات الأول":"Chat with the coach first","رصيدك مش كفاية، اشحن المحفظة":"Not enough balance, top up your wallet","تم الاشتراك (تجريبي)":"Subscribed (demo)","تم الشحن (تجريبي)":"Top-up done (demo)","أمس":"Yesterday",
+"تمام، ممكن نبدأ من الأسبوع الجاي":"OK, we can start next week","السعر ثابت والمتابعة يومية":"The price is fixed and follow-up is daily","ابعتلي صورة ليك ووزنك وطولك":"Send me a photo of yourself with your weight and height","أهلاً كابتن، السعر مناسب ليا":"Hi coach, the price works for me","ممكن نتكلم عن البرنامج؟":"Can we talk about the program?","أنا جاهز أبدأ":"I'm ready to start","اكتب رسالة...":"Type a message...",
+"كابتن محترم جداً والنتيجة ظهرت من أول شهرين":"Very respectful coach, results showed in the first two months","قبل أسبوعين":"2 weeks ago","برنامج ممتاز ومتابعة كويسة، بس الرد أحياناً بيتأخر":"Great program and good follow-up, but replies are sometimes late","قبل شهر":"1 month ago","أحسن كابتن تعاملت معاه، ينصح بيه":"The best coach I've worked with, recommended","قبل شهرين":"2 months ago","دلوقتي":"Just now","تم إضافة تقييمك":"Your review was added",
+"السعر بعد الاتفاق":"Price after agreement","اكتب تعليقك (اختياري)":"Write your comment (optional)","اكتب اسم العميل وعدد الشهور":"Enter the client name and number of months","تمت إضافة التحول (تجريبي)":"Transformation added (demo)","للإناث":"for women","للذكور":"for men","ابحث بالاسم":"Search by name","كل الدول":"All countries","أرباحك":"Your earnings","شحن الرصيد":"Top up balance","أنثى":"Female","ذكر":"Male","اسم شهادة جديدة":"New certificate name","اسم العميل":"Client name","عدد الشهور":"Number of months","اختار ذكر أو أنثى":"Choose male or female",
+"مدرب":"Trainer","عايز أعرض شغلي وأوصل للاعيبة":"I want to show my work and reach players","بدور على كابتن يدربني":"I'm looking for a coach to train me","لاعب":"Player","بحث":"Search","الشات":"Chat","المحفظة":"Wallet","اللاعيبة":"Players","محفظتي":"My wallet","ابدأ المحادثة":"Start the conversation","تقييمات الكابتن":"Trainer reviews","قيّم الكابتن":"Rate the trainer","إرسال التقييم":"Submit review","سنين خبرة":"years exp.","متابع":"Followers","تحولات":"Transformations","السعر بيتحدد في الشات":"Price is set in chat","جنيه / شهر":"EGP / month","صور التحولات":"Transformation photos","قبل":"Before","بعد":"After","كل المدن":"All cities","مفيش كباتن هنا لسه":"No trainers here yet","رصيد المحفظة":"Wallet balance","الأرباح بتتضاف من اشتراكات اللاعيبة.":"Earnings are added from player subscriptions.","الشحن تجريبي، مفيش فلوس حقيقية.":"Top-up is a demo, no real money.","المحافظة":"Governorate","أقصى مبلغ اشتراك أقدر أدفعه (جنيه / شهر) - يظهر للكباتن":"Max subscription I can pay (EGP / month), shown to trainers","اشتراكاتي":"My subscriptions","لسه مفيش اشتراكات":"No subscriptions yet","رسائل اللاعيبة ليك":"Messages from players","مفيش رسائل لسه":"No messages yet","مفيش محادثات":"No conversations","لاعيبة بيدوروا على كابتن":"Players looking for a coach","الاسم":"Name","المحافظة / المركز":"Governorate / city","سعر الاشتراك (اختياري)":"Subscription price (optional)","نبذة تعريفية":"About","الشهادات":"Certificates","الشهادات (اسم الشهادة بس)":"Certificates (name only)","حذف":"Delete","إضافة":"Add","سنين الخبرة":"Years of experience","حفظ":"Save","اختار صور قبل وبعد":"Choose before / after photos","التحول حصل في كام شهر":"How many months did it take?","النوع (الصورة هتظهر لنفس النوع بس)":"Gender (shown only to the same gender)","النوع":"Gender","إضافة التحول":"Add transformation","أهلاً بيك في كابتن":"Welcome to Captain","سوق مدربين الجيم ولاعيبته":"Gym trainers and players marketplace","إنت مين؟":"Who are you?","ابدأ":"Start","تم الحفظ":"Saved","تم الحفظ (تجريبي)":"Saved (demo)","رفع الصور في النسخة الحقيقية":"Photo upload comes in the real version","إضافة صورة تحول (قبل / بعد)":"Add a transformation photo (before / after)",
+"رجوع":"Back","شات":"Chat","اشتراك":"Subscribe","مشترك":"Subscribed","متابَع":"Following","متابعة":"Follow","تفاصيل الاشتراك":"Subscription details","كلّم اللاعب":"Message the player","أقصى مبلغ اشتراك":"Max subscription","ظاهر ليك انت بس":"Visible only to you","الإعدادات":"Settings","البروفايل":"Profile","تسجيل الخروج":"Log out","كابتن":"Captain","نسخة تجريبية: البيانات والدفع والشات شكلها بس":"Demo version: data, payments and chat are just for show","كابتن - سوق مدربين الجيم":"Captain - Gym trainers marketplace","عربي":"عربي"};
+function trS(s){
+ if(EN[s]!==undefined)return EN[s];let m;
+ if(m=s.match(/^(\d+) كابتن في (.+)$/))return m[1]+" trainers in "+trS(m[2]);
+ if(m=s.match(/^(\d+) سنين خبرة$/))return m[1]+" yrs experience";
+ if(m=s.match(/^(\d+) ج\/شهر$/))return "EGP "+m[1]+"/mo";
+ if(m=s.match(/^\((\d+) تقييم\)$/))return "("+m[1]+" reviews)";
+ if(m=s.match(/^(\d+) تقييم$/))return m[1]+" reviews";
+ if(m=s.match(/^(\d+) ج$/))return "EGP "+m[1];
+ if(m=s.match(/^خلال (\d+) شهور$/))return "in "+m[1]+" months";
+ if(m=s.match(/^حتى (\d+) ج$/))return "Up to EGP "+m[1];
+ if(m=s.match(/^محفظتي: (\d+) ج$/))return "My wallet: EGP "+m[1];
+ if(m=s.match(/^الهدف: (.+)$/))return "Goal: "+trS(m[1]);
+ if(m=s.match(/^المستوى: (.+)$/))return "Level: "+trS(m[1]);
+ if(m=s.match(/^إنت: (.*)$/))return "You: "+trS(m[1]);
+ if(m=s.match(/^(\d+:\d+) ص$/))return m[1]+" AM";
+ if(m=s.match(/^مفيش صور تحولات (للذكور|للإناث) عند الكابتن ده لسه$/))return "No transformation photos "+EN[m[1]]+" with this trainer yet";
+ if(m=s.match(/^(.+)، (.+)$/)){if(EN[m[1]]!==undefined&&EN[m[2]]!==undefined)return EN[m[1]]+", "+EN[m[2]]}
+ return s}
+const AR=/[\u0600-\u06FF]/;
+function trAny(s){const l=s.match(/^\s*/)[0],r=s.match(/\s*$/)[0],c=s.trim();return c?l+trS(c)+r:s}
+const tr=s=>LANG=="en"?trAny(s):s;
+function applyAll(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const p=n.parentNode;if(p&&(p.tagName=="SCRIPT"||p.tagName=="STYLE"))continue;
+  if(n.__o===undefined){if(!AR.test(n.nodeValue))continue;n.__o=n.nodeValue;if(p&&p.tagName=="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.__o)}
+  const want=LANG=="en"?trAny(n.__o):n.__o;if(n.nodeValue!==want)n.nodeValue=want}
+ document.querySelectorAll("[placeholder],[aria-label]").forEach(e=>{["placeholder","aria-label"].forEach(a=>{if(!e.hasAttribute(a))return;const k="o_"+a;if(e[k]===undefined){const v=e.getAttribute(a);if(!AR.test(v))return;e[k]=v}const want=LANG=="en"?trAny(e[k]):e[k];if(e.getAttribute(a)!==want)e.setAttribute(a,want)})});
+ const t=LANG=="en"?EN["كابتن - سوق مدربين الجيم"]:"كابتن - سوق مدربين الجيم";if(document.title!==t)document.title=t;
+ const b=document.getElementById("lng");if(b)b.textContent=LANG=="en"?"عربي":"EN"}
+let _obs;const startObs=()=>{_obs=new MutationObserver(()=>{_obs.disconnect();applyAll();_obs.observe(document.body,{childList:true,subtree:true,characterData:true})});_obs.observe(document.body,{childList:true,subtree:true,characterData:true})};
+function setLang(l){LANG=l;localStorage.setItem("capL",l);document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";render();applyAll()}
+function toggleLang(){setLang(LANG=="ar"?"en":"ar")}
+document.documentElement.lang=LANG;document.documentElement.dir=LANG=="ar"?"rtl":"ltr";
+render();applyAll();startObs();
 if(location.hash.includes("menu=1"))openMenu();
 </script>
 </body>
