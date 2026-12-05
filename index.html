@@ -142,6 +142,8 @@ let S=JSON.parse(localStorage.getItem("capS")||"null")||{role:"player",tab:"home
 if(!S.tp.certs)S.tp.certs=["مدرب لياقة معتمد IFBB"];if(S.tp.bio===undefined)S.tp.bio="";
 function addCert(){const i=$("#nc");if(!i.value.trim())return;S.tp.certs.push(i.value.trim());save();render()}
 function delCert(n){S.tp.certs.splice(n,1);save();render()}
+if(!S.tchat)S.tchat={102:[["them","السلام عليكم كابتن، عايز أخس 15 كيلو، ممكن برنامج؟"],["them","ميزانيتي حوالي 400 جنيه في الشهر"]],101:[["them","أهلاً كابتن، أنا مبتدئ وعايز أضخم، إيه الأنسب ليا؟"]],106:[["them","مساء الخير، عندك مجموعات للبنات؟"]],104:[["them","كابتن، عايز أجهز لبطولة بعد 4 شهور"],["me","أهلاً بيك، ابعتلي وزنك وطولك"],["them","تمام، 85 كيلو وطولي 178"]]};
+if(!S.unread)S.unread={102:2,101:1,106:1,104:1};
 const save=()=>localStorage.setItem("capS",JSON.stringify(S));
 const $=s=>document.querySelector(s);
 const IC={
@@ -182,17 +184,19 @@ const stars=r=>`${starRow(r,14)} <b style="font-size:13px;color:var(--gold)">${r
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 function setRole(r){S.role=r;S.tab="home";S.open=null;save();render()}
 function go(t){S.tab=t;S.open=null;save();render()}
-function open_(o){S.open=o;save();render();scrollTo(0,0)}
+function open_(o){if(o&&o.chat&&S.role!="player"&&S.unread)delete S.unread[o.chat];S.open=o;save();render();scrollTo(0,0)}
 function follow(id){const i=S.follow.indexOf(id);i<0?S.follow.push(id):S.follow.splice(i,1);save();render()}
 function subscribe(id){const t=T.find(x=>x.id==id);if(S.sub.includes(id))return;if(t.price==null){toast("كلم الكابتن في الشات الأول");return}
  if(S.wallP<t.price){toast("رصيدك مش كفاية، اشحن المحفظة");return}
  S.wallP-=t.price;S.sub.push(id);save();render();toast("تم الاشتراك (تجريبي)")}
 function topup(n){if(S.role=="player")S.wallP+=n;else S.wallT+=n;save();render();toast("تم الشحن (تجريبي)")}
-function send(key){const i=$("#msg");if(!i.value.trim())return;(S.chat[key]=S.chat[key]||[]).push(["me",i.value]);
+const store=()=>S.role=="player"?S.chat:S.tchat;
+const TIMES={102:"10:42 ص",101:"9:15 ص",106:"أمس",104:"أمس"};
+function send(key){const i=$("#msg");if(!i.value.trim())return;(store()[key]=store()[key]||[]).push(["me",i.value]);
  const rep=S.role=="player"?["تمام، ممكن نبدأ من الأسبوع الجاي","السعر ثابت والمتابعة يومية","ابعتلي صورة ليك ووزنك وطولك"]:["أهلاً كابتن، السعر مناسب ليا","ممكن نتكلم عن البرنامج؟","أنا جاهز أبدأ"];
- const m=i.value;save();render();setTimeout(()=>{S.chat[key].push(["them",rep[m.length%3]]);save();if(S.open&&S.open.chat==key)render()},900)}
+ const m=i.value;save();render();setTimeout(()=>{store()[key].push(["them",rep[m.length%3]]);save();if(S.open&&S.open.chat==key)render()},900)}
 const pinI=(g)=>`<span class="meta">${ic('pin',14)}${g}</span>`;
-function chatView(key,title,id){const msgs=S.chat[key]||[];
+function chatView(key,title,id){const msgs=store()[key]||[];
  return `<button class="back" onclick="open_(S.role=='player'?{t:${key}}:{p:${key}})">${ic('back',18)}رجوع</button><div class="row card">${av(title,id)}<div class="name">${title}</div></div>
  <div class="chatbox">${msgs.map(m=>`<div class="bubble ${m[0]}">${m[1]}</div>`).join("")||'<div class="sub">ابدأ المحادثة</div>'}</div>
  <div class="send"><input id="msg" placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send(${key})"><button class="btn" style="padding:0 16px" onclick="send(${key})">${ic('send',20)}</button></div>`}
@@ -231,7 +235,11 @@ function playerProfile(){const m=S.me;return `<div class="card"><div class="row"
  <div class="lbl">أقصى مبلغ اشتراك أقدر أدفعه (جنيه / شهر) - يظهر للكباتن</div><input type="number" value="${m.max}" onchange="S.me.max=+this.value;save();toast('تم الحفظ')"></div>
  <div class="card row">${ic('wallet',22)}<div class="name">محفظتي: ${S.wallP} ج</div></div>
  <h2>اشتراكاتي</h2>${S.sub.map(i=>{const t=T.find(x=>x.id==i);return `<div class="card row tap" onclick="open_({t:${i}})">${av(t.name,i,'sm')}<div class="name">${t.name}</div></div>`}).join("")||'<div class="sub">لسه مفيش اشتراكات</div>'}`}
-function chatsList(){const keys=Object.keys(S.chat);return keys.map(k=>{const name=S.role=="player"?T.find(x=>x.id==k).name:P.find(x=>x.id==k).name;const l=S.chat[k].slice(-1)[0];return `<div class="card row tap" onclick="open_({chat:${k},title:'${name}'})">${av(name,+k)}<div class="grow"><div class="name">${name}</div><div class="sub">${l?l[1]:""}</div></div></div>`}).join("")||'<div class="card sub">مفيش محادثات</div>'}
+function chatsList(){
+ if(S.role!="player"){const ks=Object.keys(S.tchat).sort((a,b)=>(S.unread[b]||0)-(S.unread[a]||0));
+  return `<div class="sub" style="margin:0 2px 10px">رسائل اللاعيبة ليك</div>`+(ks.map(k=>{const p=P.find(x=>x.id==k);if(!p)return "";const m=S.tchat[k],l=m[m.length-1],u=S.unread[k]||0;
+  return `<div class="card row tap" onclick="open_({chat:${k},title:'${p.name}'})">${av(p.name,p.id,0,p.g)}<div class="grow"><div class="row" style="justify-content:space-between"><div class="name">${p.name}</div><div class="meta" style="font-size:11.5px">${TIMES[k]||"دلوقتي"}</div></div><div class="row" style="justify-content:space-between;gap:8px"><div class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${u?'color:var(--tx);font-weight:600':''}">${l[0]=="me"?"إنت: ":""}${l[1]}</div>${u?`<span style="background:var(--ac);color:#fff;border-radius:12px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 6px">${u}</span>`:""}</div><div class="meta" style="margin-top:2px">${ic('pin',12)}${p.gov}</div></div></div>`}).join("")||'<div class="card sub">مفيش رسائل لسه</div>')}
+ const keys=Object.keys(S.chat);return keys.map(k=>{const t=T.find(x=>x.id==k);if(!t)return "";const name=t.name;const l=S.chat[k].slice(-1)[0];return `<div class="card row tap" onclick="open_({chat:${k},title:'${name}'})">${av(name,+k)}<div class="grow"><div class="name">${name}</div><div class="sub">${l?l[1]:""}</div></div></div>`}).join("")||'<div class="card sub">مفيش محادثات</div>'}
 function trainerHome(){const L=P.filter(p=>S.pg=="الكل"||p.gov==S.pg);
  return `<div class="card"><div class="lbl" style="margin:0">لاعيبة بيدوروا على كابتن</div><select onchange="S.pg=this.value;save();render()"><option ${S.pg=="الكل"?"selected":""}>الكل</option>${GOVS.map(g=>`<option ${g==S.pg?"selected":""}>${g}</option>`).join("")}</select></div>
  ${L.map(p=>`<div class="card tap" onclick="open_({p:${p.id}})"><div class="row">${av(p.name,p.id,0,p.g)}<div class="grow"><div class="name">${p.name}</div><div class="row" style="gap:10px">${pinI(p.gov)}<span class="meta">${p.goal}</span></div></div><span class="tag gd">حتى ${p.max} ج</span></div></div>`).join("")}`}
@@ -271,7 +279,7 @@ function signupView(){const st=S.step||1;
 function render(){$("#logo").innerHTML=ic("bolt",20);document.querySelector(".hr").style.display=S.reg?"":"none";$("#gear").innerHTML=ic("gear",20);$("#mi1").innerHTML=ic("user",20);$("#mi2").innerHTML=ic("back",20).replace("<svg","<svg style=\"transform:scaleX(-1)\"");if(!S.reg){$("#rp").className="";$("#rt").className="";$("#nav").style.display="none";$("#main").innerHTML=signupView();return}
  $("#nav").style.display="";$("#logo").innerHTML=ic("bolt",20);const p=S.role=="player";$("#rp").className=p?"on":"";$("#rt").className=p?"":"on";
  const tabs=p?[["home","search","بحث"],["chats","chat","الشات"],["wallet","wallet","المحفظة"],["me","user","حسابي"]]:[["home","users","اللاعيبة"],["chats","chat","الشات"],["wallet","wallet","محفظتي"],["me","user","بروفايلي"]];
- $("#nav").innerHTML=tabs.map(t=>`<button class="${S.tab==t[0]?"on":""}" onclick="go('${t[0]}')">${ic(t[1],23)}${t[2]}</button>`).join("");
+ $("#nav").innerHTML=tabs.map(t=>`<button class="${S.tab==t[0]?"on":""}" onclick="go('${t[0]}')">${t[0]=="chats"&&!p&&Object.values(S.unread).reduce((a,b)=>a+b,0)?`<span style="position:absolute;top:0;inset-inline-end:6px;background:var(--ac);color:#fff;border-radius:10px;min-width:17px;height:17px;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center">${Object.values(S.unread).reduce((a,b)=>a+b,0)}</span>`:""}${ic(t[1],23)}${t[2]}</button>`).join("");
  let h="",o=S.open;
  if(o&&o.chat){h=chatView(o.chat,o.title,+o.chat)}
  else if(o&&o.t){h=trainerProfile(T.find(x=>x.id==o.t))}
