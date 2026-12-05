@@ -100,6 +100,7 @@ async function loadMe(uid){
 function render(){
   if(VIEW==="auth"){$("#app").innerHTML=authView();return}
   $("#app").innerHTML=homeView();
+  if(ME) loadRows();
 }
 
 /* ---------- auth ---------- */
