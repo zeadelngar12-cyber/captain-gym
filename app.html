@@ -284,17 +284,17 @@ async function openTrainer(id){
   <div class="card"><div class="row">${av(data.display_name)}<div class="grow"><div class="name" style="font-size:18px">${esc(data.display_name)}</div><div class="sub">${esc(tp.specialty||"كابتن")}</div></div></div>
   <div style="margin-top:10px"><span class="tag ac">${esc(data.city||"")}</span><span class="tag">${esc(data.country||"")}</span><span class="tag">${esc(tp.experience_years?tp.experience_years+" سنة خبرة":"خبرة غير مذكورة")}</span></div>
   ${data.about?`<div class="sub" style="margin-top:10px">${esc(data.about)}</div>`:""}
-  <button class="btn" style="margin-top:14px" onclick="startThread('${data.id}')">ابدأ محادثة</button></div>`;
+  <button class="btn" style="margin-top:14px" onclick="startThread('${data.id}','${esc(data.display_name)}')">ابدأ محادثة</button></div>`;
 }
-async function startThread(otherId){
+async function startThread(otherId,otherName){
   const me=ME.id;
   const player_id=ME.role==="player"?me:otherId;
   const trainer_id=ME.role==="player"?otherId:me;
   const {data:ex}=await sb.from("threads").select("id").eq("player_id",player_id).eq("trainer_id",trainer_id).maybeSingle();
-  if(ex&&ex.id)return openChat(ex.id,"محادثة");
+  if(ex&&ex.id)return openChat(ex.id,otherName||"محادثة");
   const {data,error}=await sb.from("threads").insert({player_id,trainer_id}).select("id").single();
   if(error)return toast("مش قادر أبدأ محادثة: "+error.message);
-  openChat(data.id,"محادثة");
+  openChat(data.id,otherName||"محادثة");
 }
 
 /* ---------- chat ---------- */
