@@ -72,7 +72,51 @@ const $=s=>document.querySelector(s);
 let ME=null, VIEW="auth", AUTH_TAB="login", CHAT=null, CHAN=null, ROWS=[], GOV="الكل", TTAB="players";
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function av(name){return `<div class="av">${esc((name||"?").trim().slice(0,1))}</div>`}
+function av(name){if(PHOTO.small)return `<div class="av" style="padding:0;overflow:hidden"><img src="${PHOTO.small}" style="width:100%;height:100%;object-fit:cover"></div>`;return `<div class="av">${esc((name||"?").trim().slice(0,1))}</div>`}
+const PHOTO={small:null};
+function pickPhoto(cb){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>{const f=i.files&&i.files[0];if(f)openCrop(f,cb)};i.click()}
+function openCrop(file,cb){
+ const url=URL.createObjectURL(file);
+ const ov=document.createElement("div");
+ ov.style.cssText="position:fixed;inset:0;background:#0a0c11;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px";
+ ov.innerHTML=`<div style="font-weight:700;font-size:17px">ظبط الصورة</div>
+ <div id="cropBox" style="width:min(84vw,340px);aspect-ratio:1;border-radius:18px;overflow:hidden;position:relative;background:#000;touch-action:none;cursor:grab">
+ <img id="cropImg" src="${url}" style="position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none">
+ <div style="position:absolute;inset:0;border:2px solid rgba(255,255,255,.45);border-radius:18px;pointer-events:none"></div></div>
+ <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" style="width:min(84vw,340px)">
+ <div class="sub">اسحب الصورة وظبط التكبير</div>
+ <div style="display:flex;gap:10px;width:min(84vw,340px)"><button id="cropCancel" class="btn ghost" style="flex:1">إلغاء</button><button id="cropSave" class="btn" style="flex:1">حفظ الصورة</button></div>`;
+ document.body.appendChild(ov);
+ const img=ov.querySelector("#cropImg"),box=ov.querySelector("#cropBox"),sl=ov.querySelector("#cropZoom");
+ let base=1,tx=0,ty=0,zoom=1,nw=0,nh=0,drag=null;
+ const C=()=>box.clientWidth||300;
+ function apply(){const s2=base*zoom,w=nw*s2,h=nh*s2;tx=Math.min(0,Math.max(C()-w,tx));ty=Math.min(0,Math.max(C()-h,ty));img.style.width=w+"px";img.style.height=h+"px";img.style.transform="translate("+tx+"px,"+ty+"px)"}
+ function fit(){nw=img.naturalWidth||1;nh=img.naturalHeight||1;base=Math.max(C()/nw,C()/nh);apply()}
+ img.onload=fit;if(img.complete)fit();
+ box.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,tx:tx,ty:ty};try{box.setPointerCapture(e.pointerId)}catch(_){}});
+ box.addEventListener("pointermove",e=>{if(!drag)return;tx=drag.tx+(e.clientX-drag.x);ty=drag.ty+(e.clientY-drag.y);apply()});
+ box.addEventListener("pointerup",()=>{drag=null});box.addEventListener("pointercancel",()=>{drag=null});
+ sl.oninput=()=>{zoom=+sl.value;apply()};
+ function shot(size){const c=document.createElement("canvas");c.width=c.height=size;const x=c.getContext("2d");const s2=base*zoom,k=size/C();x.drawImage(img,-tx*k,-ty*k,nw*s2*k,nh*s2*k);return c.toDataURL("image/jpeg",size>400?0.82:0.8)}
+ ov.querySelector("#cropCancel").onclick=()=>{ov.remove();URL.revokeObjectURL(url)};
+ ov.querySelector("#cropSave").onclick=()=>{const small=shot(256),large=shot(900);ov.remove();URL.revokeObjectURL(url);cb({s:small,l:large})};
+}
+async function savePhoto(p){
+  const uid=ME.id;
+  const toBlob=async d=>await (await fetch(d)).blob();
+  const up=async(path,dataUrl)=>{const {error}=await sb.storage.from("trainer-photos").upload(path,await toBlob(dataUrl),{upsert:true,contentType:"image/jpeg"});return error};
+  const e1=await up(uid+"/avatar_small.jpg",p.s); if(e1)return toast("الصورة مرفعتش: "+e1.message);
+  const e2=await up(uid+"/avatar_large.jpg",p.l); if(e2)return toast("الصورة مرفعتش: "+e2.message);
+  const {error}=await sb.from("profiles").update({avatar_small:uid+"/avatar_small.jpg",avatar_large:uid+"/avatar_large.jpg"}).eq("id",uid);
+  if(error)return toast("مش قادر أحفظ الصورة: "+error.message);
+  await loadMe(uid); await loadPhoto(); render(); toast("تم حفظ الصورة");
+}
+async function loadPhoto(){
+  PHOTO.small=null;
+  if(!ME||!ME.avatar_small)return;
+  const {data}=await sb.storage.from("trainer-photos").createSignedUrl(ME.avatar_small,3600);
+  if(data&&data.signedUrl)PHOTO.small=data.signedUrl;
+}
 function toast(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222a38;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:99;border:1px solid #2c3344";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 /* auth over the REST endpoints with the publishable key (apikey header only) */
@@ -93,9 +137,10 @@ async function boot(){
   render();
 }
 async function loadMe(uid){
-  const {data,error}=await sb.from("profiles").select("id,username,display_name,role,gender,city,country,about").eq("id",uid).single();
+  const {data,error}=await sb.from("profiles").select("id,username,display_name,role,gender,city,country,about,avatar_small,avatar_large").eq("id",uid).single();
   if(error){console.error(error);ME=null;return}
   ME=data;
+  await loadPhoto();
 }
 function render(){
   if(VIEW==="auth"){$("#app").innerHTML=authView();return}
@@ -170,10 +215,22 @@ async function doSignup(){
 }
 async function logout(){clearSession();try{await sb.auth.signOut()}catch(e){}ME=null;VIEW="auth";AUTH_TAB="login";render()}
 
+/* ---------- profile ---------- */
+function openProfile(){
+  $("#app").innerHTML=`<div class="head"><button class="btn ghost sm" onclick="render()">رجوع</button><div class="brand">كابتن</div></div>
+  <div class="card" style="text-align:center">
+    <div class="av" style="width:96px;height:96px;margin:0 auto;border-radius:26px;overflow:hidden;padding:0">${PHOTO.small?`<img src="${PHOTO.small}" style="width:100%;height:100%;object-fit:cover">`:esc((ME.display_name||"?").slice(0,1))}</div>
+    <div class="name" style="margin-top:10px;font-size:18px">${esc(ME.display_name)}</div>
+    <div class="sub">${ME.role==="trainer"?"كابتن":"لاعب"} · ${esc(ME.city||"")} · @${esc(ME.username)}</div>
+    <button class="btn" style="margin-top:12px" onclick="pickPhoto(savePhoto)">تغيير الصورة</button>
+    <div class="sub" style="margin-top:8px">الصورة بتتحفظ بنسختين: صغيرة للكروت وكبيرة للبروفايل.</div>
+  </div>`;
+}
+
 /* ---------- home ---------- */
 function homeView(){
   const isTrainer=ME.role==="trainer";
-  return `<div class="head"><div class="brand"><span class="dot"></span>كابتن</div><button class="btn ghost sm" onclick="logout()">خروج</button></div>
+  return `<div class="head"><div class="brand"><span class="dot"></span>كابتن</div><button class="btn ghost sm" onclick="openProfile()">بروفايلي</button><button class="btn ghost sm" onclick="logout()">خروج</button></div>
   <div class="card row">${av(ME.display_name)}<div class="grow"><div class="name">${esc(ME.display_name)}</div><div class="sub">${isTrainer?"كابتن":"لاعب"} · ${esc(ME.city||"")}</div></div><span class="tag ac">@${esc(ME.username)}</span></div>
   ${isTrainer?trainerHome():playerHome()}`;
 }
